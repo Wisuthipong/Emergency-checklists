@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Emergency Management Program Checklist | CHA</title>
+  <!-- Google Fonts: Inter (English) & Sarabun / Noto Sans Thai (Formal Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chaNavy: '#0B2E59',
+            chaBlue: '#1D5B9B',
+            chaTeal: '#0F766E',
+            chaBg: '#F4F7FA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Sarabun', 'Noto Sans Thai', 'system-ui', 'sans-serif'],
+            thai: ['Sarabun', 'Noto Sans Thai', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base typography switching for crisp Thai/English rendering */
+    body {
+      background-color: #F4F7FA;
+      font-family: 'Inter', 'Sarabun', 'Noto Sans Thai', sans-serif;
+      color: #1E293B;
+    }
+    html[lang="th"] body {
+      font-family: 'Sarabun', 'Noto Sans Thai', 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Drag-and-drop highlight state */
+    .drop-zone-active {
+      background-color: #EFF6FF !important;
+      outline: 2px dashed #1D5B9B !important;
+      outline-offset: -4px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Dedicated Print Styles for Official Table Layout */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 9.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-view {
+        display: block !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        page-break-inside: auto;
+      }
+      table.print-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #334155;
+        padding: 6px 8px;
+        vertical-align: top;
+        text-align: left;
+      }
+      table.print-table th {
+        background-color: #0B2E59 !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 600;
+      }
+      .print-section-header {
+        background-color: #1D5B9B !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 700;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
+  <div id="app-shell" class="flex flex-col min-h-screen">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-chaNavy text-white shadow-md border-b border-blue-900/40 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <!-- Brand & Title -->
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <svg class="w-6 h-6 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 id="ui-app-title" class="text-base sm:text-lg font-bold tracking-tight leading-snug text-white">
+                Hospital Emergency Management Program Checklist
+              </h1>
+              <p id="ui-org-subtitle" class="text-xs text-sky-200/90 truncate">
+                California Hospital Association — Providing Leadership in Health Policy and Advocacy
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Controls: Save Indicator, Vault Button, Language Toggle, Actions -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Auto-save Indicator -->
+            <span id="save-indicator" class="inline-flex items-center gap-1.5 text-xs text-emerald-300 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10 transition-opacity duration-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="ui-saved-label">Saved</span>
+            </span>
+
+            <!-- Reference Document Vault Button -->
+            <button onclick="openVaultModal()" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white rounded-lg border border-teal-400/40 shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4 text-teal-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+              </svg>
+              <span id="ui-btn-vault">Reference Vault</span>
+              <span id="vault-header-badge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-teal-900/60 text-teal-100 font-medium">0 files • 0 KB</span>
+            </button>
+
+            <!-- Prominent Bilingual Toggle (EN / ไทย) -->
+            <div class="inline-flex items-center bg-slate-900/50 p-1 rounded-lg border border-white/15" role="group" aria-label="Language Switch">
+              <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer">
+                EN
+              </button>
+              <button id="btn-lang-th" onclick="setLanguage('th')" class="px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer">
+                ไทย
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="exportCSV()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-chaBlue hover:bg-blue-600 text-white rounded-lg border border-blue-400/30 transition cursor-pointer" title="Export CSV">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                <span id="ui-btn-csv">CSV</span>
+              </button>
+
+              <!-- Export Dropdown / Quick Backup Buttons -->
+              <button onclick="exportJSON(false)" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/15 transition cursor-pointer" title="Export State JSON">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+                <span id="ui-btn-json">JSON</span>
+              </button>
+
+              <button onclick="exportJSON(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-indigo-600/90 hover:bg-indigo-500 text-white rounded-lg border border-indigo-400/30 transition cursor-pointer" title="Full Backup including Stored Files">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+                <span id="ui-btn-full-backup">Full Backup</span>
+              </button>
+
+              <label class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/15 transition cursor-pointer" title="Import JSON or Full Archive">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                <span id="ui-btn-import">Import</span>
+                <input type="file" id="json-import-input" accept=".json" class="hidden" onchange="importJSON(event)" />
+              </label>
+
+              <button onclick="prepareAndPrint()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/15 transition cursor-pointer" title="Print / Save PDF">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                <span id="ui-btn-print">Print</span>
+              </button>
+
+              <button onclick="openResetModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium bg-rose-600/85 hover:bg-rose-600 text-white rounded-lg border border-rose-400/30 transition cursor-pointer" title="Reset Checklist">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                <span id="ui-btn-reset" class="hidden sm:inline">Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- Official Guidance / Intro Collapsible Card -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button onclick="toggleIntro()" class="w-full flex items-center justify-between px-5 py-3.5 bg-slate-50/80 hover:bg-slate-100/70 transition text-left cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-chaBlue/10 text-chaBlue">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            </span>
+            <span id="ui-intro-heading" class="text-sm font-semibold text-chaNavy">Program Guidance & Purpose</span>
+          </div>
+          <svg id="intro-chevron" class="w-4 h-4 text-slate-500 transform transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div id="intro-body" class="px-5 py-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+          <p id="ui-intro-text"></p>
+        </div>
+      </section>
+
+      <!-- Dashboard Summary Strip -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Overall Progress -->
+          <div class="lg:col-span-4 space-y-2">
+            <div class="flex items-baseline justify-between">
+              <h2 id="ui-overall-progress-label" class="text-xs sm:text-sm font-semibold text-chaNavy uppercase tracking-wider">Overall Compliance Progress</h2>
+              <span id="stat-percent" class="text-2xl font-bold text-chaBlue">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+              <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-chaNavy to-chaBlue rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="stat-subtext" class="text-xs text-slate-500"></p>
+          </div>
+
+          <!-- Status Breakdown + Stored Documents Cards -->
+          <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-center">
+              <div id="stat-completed" class="text-xl font-bold text-emerald-700">0</div>
+              <div id="ui-stat-completed-label" class="text-xs font-medium text-emerald-800 mt-0.5">Completed</div>
+            </div>
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-center">
+              <div id="stat-in-progress" class="text-xl font-bold text-amber-700">0</div>
+              <div id="ui-stat-inprogress-label" class="text-xs font-medium text-amber-800 mt-0.5">In Progress</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+              <div id="stat-not-started" class="text-xl font-bold text-slate-700">0</div>
+              <div id="ui-stat-notstarted-label" class="text-xs font-medium text-slate-600 mt-0.5">Not Started</div>
+            </div>
+            <div class="rounded-xl border border-purple-200 bg-purple-50/70 p-3 text-center">
+              <div id="stat-na" class="text-xl font-bold text-purple-700">0</div>
+              <div id="ui-stat-na-label" class="text-xs font-medium text-purple-800 mt-0.5">N/A</div>
+            </div>
+            <button onclick="openVaultModal()" class="col-span-2 sm:col-span-1 rounded-xl border border-teal-200 bg-teal-50/80 hover:bg-teal-100/70 p-3 text-center transition cursor-pointer group">
+              <div id="stat-docs-count" class="text-xl font-bold text-teal-700 group-hover:scale-105 transition-transform">0</div>
+              <div id="ui-stat-docs-label" class="text-xs font-medium text-teal-800 mt-0.5">Stored Docs</div>
+              <div id="stat-docs-size" class="text-[10px] text-teal-600 font-medium mt-0.5">0 KB</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clickable Section Navigation Pills -->
+        <div class="pt-3 border-t border-slate-100">
+          <div id="section-pills" class="flex flex-wrap gap-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter, Search & Expand/Collapse Toolbar -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-4">
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input
+              type="text"
+              id="search-input"
+              oninput="handleFilterChange()"
+              class="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-chaBlue/30 focus:border-chaBlue focus:bg-white transition"
+              placeholder="Search checklist items, location notes, or attached filenames..."
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" title="Clear">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Status Filter, Has Attachments Toggle & Expand/Collapse -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="status-filter" onchange="handleFilterChange()" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-chaBlue/30 focus:border-chaBlue cursor-pointer">
+              <!-- Populated dynamically -->
+            </select>
+
+            <button onclick="toggleAttachmentsFilter()" id="btn-filter-attachments" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13"/></svg>
+              <span id="ui-btn-has-attachments">Has Attachments</span>
+            </button>
+
+            <button onclick="toggleAllSections()" id="btn-toggle-all" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-medium text-chaNavy bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg transition cursor-pointer whitespace-nowrap">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+              <span id="ui-btn-expand-collapse">Collapse All</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist Sections Container -->
+      <div id="checklist-container" class="space-y-5">
+        <!-- Dynamically rendered sections & items -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden bg-white rounded-xl border border-slate-200 p-10 text-center">
+        <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        <p id="ui-empty-state" class="text-sm text-slate-500 font-medium">No checklist items match your current filter.</p>
+      </div>
+
+    </main>
+
+    <!-- Official Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-6 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs text-slate-500 space-y-2">
+        <p id="ui-footer-note" class="leading-relaxed"></p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pt-2 border-t border-slate-100 text-slate-400">
+          <span id="ui-version-text">Version: March 14, 2019</span>
+          <span>California Hospital Association (CHA) — EMP Compliance & Local Document Vault</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden Shared Single-Item File Input -->
+  <input type="file" id="item-file-input" multiple class="hidden" onchange="handleItemFileSelected(event)" />
+
+  <!-- ==================== CENTRAL REFERENCE DOCUMENT VAULT MODAL ==================== -->
+  <div id="vault-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Vault Modal Header -->
+      <div class="px-6 py-4 bg-chaNavy text-white flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <h2 id="ui-vault-title" class="text-base sm:text-lg font-bold truncate">Local Reference Document Vault</h2>
+            <p id="ui-vault-subtitle" class="text-xs text-sky-200 truncate">Stored locally in your browser (IndexedDB) — Zero external uploads</p>
+          </div>
+        </div>
+        <button onclick="closeVaultModal()" class="p-2 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition cursor-pointer" title="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Bulk Upload Dropzone & Filters -->
+      <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 space-y-3 shrink-0">
+        <div id="vault-dropzone" onclick="document.getElementById('vault-bulk-input').click()" class="border-2 border-dashed border-slate-300 hover:border-teal-600 bg-white rounded-xl p-4 text-center cursor-pointer transition group">
+          <input type="file" id="vault-bulk-input" multiple class="hidden" onchange="handleVaultBulkUpload(event)" />
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+            </div>
+            <div class="text-center sm:text-left">
+              <p id="ui-vault-drop-title" class="text-sm font-semibold text-slate-800">Click to upload or drag & drop reference documents here</p>
+              <p id="ui-vault-drop-hint" class="text-xs text-slate-500">Supports PDF, Word, Excel, Images, Text, CSV — Stored offline in IndexedDB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vault Search & Filter Row -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input type="text" id="vault-search-input" oninput="renderVaultList()" class="w-full pl-9 pr-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600" placeholder="Search stored files by name or tag..." />
+          </div>
+          <select id="vault-filter-select" onchange="renderVaultList()" class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500/30 cursor-pointer">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Stored Documents List -->
+      <div id="vault-list-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-white">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Vault Footer -->
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+        <span id="vault-footer-summary">0 files • 0 KB</span>
+        <button onclick="closeVaultModal()" id="ui-vault-close-btn" class="px-4 py-1.5 font-semibold bg-chaNavy text-white rounded-lg hover:bg-chaNavy/90 transition cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LINK EXISTING / ASSIGN ITEMS MODAL ==================== -->
+  <div id="link-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-chaNavy text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="ui-link-modal-title" class="text-base font-bold truncate">Link Reference Document</h3>
+          <p id="ui-link-modal-subtitle" class="text-xs text-sky-200 truncate"></p>
+        </div>
+        <button onclick="closeLinkModal()" class="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 border-b border-slate-200 bg-slate-50 shrink-0">
+        <input type="text" id="link-modal-search" oninput="renderLinkModalBody()" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-chaBlue/30" placeholder="Filter list..." />
+      </div>
+
+      <div id="link-modal-body" class="flex-1 overflow-y-auto p-4 space-y-2">
+        <!-- Dynamically rendered checkboxes -->
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+        <button onclick="closeLinkModal()" id="ui-link-modal-done" class="px-4 py-1.5 text-sm font-semibold bg-chaNavy text-white rounded-lg hover:bg-chaNavy/90 transition cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP DOCUMENT PREVIEW MODAL ==================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 backdrop-blur-xs p-2 sm:p-5 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-5xl w-full h-[88vh] flex flex-col overflow-hidden">
+      <!-- Preview Header -->
+      <div class="px-5 py-3.5 bg-chaNavy text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="preview-type-badge" class="px-2 py-0.5 text-[11px] font-bold rounded bg-white/15 text-sky-200 uppercase shrink-0">PDF</span>
+          <div class="min-w-0">
+            <h3 id="preview-filename" class="text-sm sm:text-base font-bold truncate">document.pdf</h3>
+            <p id="preview-meta" class="text-[11px] text-sky-200 truncate">1.2 MB</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="downloadPreviewedDoc()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            <span id="ui-preview-download">Download</span>
+          </button>
+          <button onclick="closePreviewModal()" class="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 transition cursor-pointer" title="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Body -->
+      <div id="preview-body" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-2 sm:p-4">
+        <!-- Dynamically populated iframe / img / pre / fallback -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DEDICATED PRINT VIEW ==================== -->
+  <div id="print-view" class="hidden">
+    <!-- Populated dynamically right before window.print() -->
+  </div>
+
+  <!-- ==================== CUSTOM RESET CONFIRMATION MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        </div>
+        <h3 id="ui-modal-reset-title" class="text-base font-bold text-slate-900">Reset Checklist?</h3>
+      </div>
+      <p id="ui-modal-reset-desc" class="text-sm text-slate-600 leading-relaxed">
+        This will clear all statuses, reference/location entries, sub-item checkboxes, and stored local documents. This action cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" id="ui-modal-cancel" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="confirmReset()" id="ui-modal-confirm" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition cursor-pointer">
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. UI DICTIONARY (BILINGUAL EN / FORMAL THAI)
+    // =========================================================================
+    const UI_TEXT = {
+      en: {
+        appTitle: 'Hospital Emergency Management Program Checklist',
+        orgSubtitle: 'California Hospital Association — Providing Leadership in Health Policy and Advocacy',
+        introHeading: 'Program Guidance & Purpose',
+        introText: 'There is no one standard format for an Emergency Management Program (EMP). The Emergency Operations Plan (EOP) is one component of the EMP. This tool provides guidance for hospitals regarding the components in an EMP. The order of the components is not mandated and may be in annexes or separate binders, and can be referenced in the "Location" column. It is not the intent to address every element of performance in The Centers for Medicare and Medicaid (CMS) Emergency Management Rule, The Joint Commission (TJC) Emergency Management Standards or other regulations and accreditation requirements. Hospitals should review the CMS, National Fire Protection Act (NFPA), grant requirements and TJC elements that relate to the checklist.',
+        footerNote: 'Note: There is no requirement for hospitals to reorganize their plans to coincide with the checklists; this document is provided to assist hospitals in developing, assessing and updating their Emergency Management Program.',
+        versionText: 'Version: March 14, 2019',
+        saved: 'Saved',
+        btnVault: 'Reference Vault',
+        btnCsv: 'CSV',
+        btnJson: 'JSON',
+        btnFullBackup: 'Full Backup',
+        btnImport: 'Import',
+        btnPrint: 'Print',
+        btnReset: 'Reset',
+        overallProgress: 'Overall Compliance Progress',
+        completed: 'Completed',
+        inProgress: 'In Progress',
+        notStarted: 'Not Started',
+        na: 'N/A',
+        storedDocs: 'Stored Docs',
+        allSections: 'All Sections',
+        allStatuses: 'All Statuses',
+        hasAttachments: 'Has Attachments',
+        searchPlaceholder: 'Search checklist items, location notes, or attached filenames...',
+        expandAll: 'Expand All',
+        collapseAll: 'Collapse All',
+        refLabel: 'Reference / Location',
+        refPlaceholder: 'e.g., Annex A, Binder 1',
+        statusLabel: 'Status',
+        attachFileBtn: '+ Attach File',
+        linkExistingBtn: '+ Link Existing',
+        dropHintRow: 'Drop files here to attach',
+        subItemsLabel: 'Sub-items',
+        emptyState: 'No checklist items match your current filter.',
+        // Vault UI
+        vaultTitle: 'Local Reference Document Vault',
+        vaultSubtitle: 'Stored locally in your browser (IndexedDB) — Zero external uploads',
+        vaultDropTitle: 'Click to upload or drag & drop reference documents here',
+        vaultDropHint: 'Supports PDF, Word, Excel, Images, Text, CSV — Stored offline in IndexedDB',
+        vaultSearchPlaceholder: 'Search stored files by name or tag...',
+        vaultFilterAll: 'All Stored Documents',
+        vaultFilterUnlinked: 'Unlinked Documents',
+        vaultTagPlaceholder: 'Add note / tag...',
+        vaultAssignItems: 'Link Items',
+        vaultDeleteDoc: 'Delete',
+        vaultEmpty: 'No reference documents stored yet. Upload files above or attach directly to any checklist item.',
+        vaultCloseBtn: 'Done',
+        // Link Modal
+        linkModalTitleSelectDocs: 'Link Existing Vault Documents to Item',
+        linkModalTitleSelectItems: 'Assign Document to Checklist Items',
+        linkModalNoDocs: 'No documents in the vault yet. Use "+ Attach File" to upload one first.',
+        linkModalDone: 'Done',
+        // Preview Modal
+        previewDownload: 'Download File',
+        previewOfficeFallback: 'Direct browser preview is not available for this Office/binary format. Click Download to open it locally.',
+        // Reset Modal
+        modalResetTitle: 'Reset Checklist & Local Vault?',
+        modalResetDesc: 'This will clear all statuses, reference/location entries, sub-item checkboxes, and all stored local documents in IndexedDB. This action cannot be undone.',
+        modalCancel: 'Cancel',
+        modalConfirm: 'Reset All',
+        // Toasts
+        toastCsv: 'Exported checklist to CSV (English).',
+        toastJsonExport: 'JSON checklist backup downloaded.',
+        toastFullBackupExport: 'Full archive (.json with files) downloaded.',
+        toastJsonImportOk: 'Backup restored successfully.',
+        toastJsonImportErr: 'Invalid backup file.',
+        toastFileAttached: (n) => `Attached ${n} file(s) locally.`,
+        toastDocDeleted: 'Document removed from local vault.',
+        toastReset: 'Checklist and local document vault have been reset.',
+        statSubtext: (done, applicable, total) => `${done} of ${applicable} applicable items completed (${total} total items)`,
+        filesCountLabel: (count, sizeStr) => `${count} ${count === 1 ? 'file' : 'files'} • ${sizeStr}`,
+        printColComponent: 'Program Component',
+        printColRef: 'Reference / Location & Attached Files',
+        printColStatus: 'Status',
+        printAttachedPrefix: 'Attached:',
+      },
+      th: {
+        appTitle: 'รายการตรวจสอบแผนงานการจัดการภาวะฉุกเฉินของโรงพยาบาล',
+        orgSubtitle: 'สมาคมโรงพยาบาลแห่งรัฐแคลิฟอร์เนีย — ผู้นำด้านนโยบายสุขภาพและการขับเคลื่อนเชิงนโยบาย',
+        introHeading: 'คำชี้แจงและวัตถุประสงค์ของเอกสาร',
+        introText: 'แผนงานการจัดการภาวะฉุกเฉิน (Emergency Management Program: EMP) ไม่มีรูปแบบมาตรฐานที่กำหนดไว้ตายตัวเพียงรูปแบบเดียว โดยแผนปฏิบัติการภาวะฉุกเฉิน (Emergency Operations Plan: EOP) ถือเป็นองค์ประกอบหนึ่งของแผนงานการจัดการภาวะฉุกเฉิน (EMP) เครื่องมือฉบับนี้จัดทำขึ้นเพื่อให้แนวทางแก่โรงพยาบาลเกี่ยวกับองค์ประกอบต่าง ๆ ในแผนงาน EMP ทั้งนี้ ไม่ได้บังคับให้ต้องเรียงลำดับองค์ประกอบตามรายการนี้ โดยอาจจัดเก็บไว้ในภาคผนวกหรือแฟ้มแยกต่างหาก และสามารถระบุการอ้างอิงไว้ในช่อง "เอกสารอ้างอิง / สถานที่จัดเก็บ" เอกสารฉบับนี้มิได้มีวัตถุประสงค์เพื่อครอบคลุมองค์ประกอบการดำเนินงานทุกประการตามกฎระเบียบด้านการจัดการภาวะฉุกเฉินของศูนย์บริการเมดิแคร์และเมดิเคด (CMS) มาตรฐานการจัดการภาวะฉุกเฉินของคณะกรรมาธิการร่วมด้านการรับรองคุณภาพสถานพยาบาล (TJC) หรือกฎระเบียบและข้อกำหนดการรับรองคุณภาพอื่น ๆ โรงพยาบาลควรทบทวนข้อกำหนดของ CMS มาตรฐานการป้องกันอัคคีภัยแห่งชาติ (NFPA) ข้อกำหนดของเงินทุนสนับสนุน และเกณฑ์ของ TJC ที่เกี่ยวข้องกับรายการตรวจสอบนี้',
+        footerNote: 'หมายเหตุ: โรงพยาบาลไม่มีข้อบังคับให้ต้องปรับโครงสร้างแผนของตนให้ตรงกับรายการตรวจสอบนี้ เอกสารฉบับนี้จัดทำขึ้นเพื่อช่วยสนับสนุนโรงพยาบาลในการพัฒนา ประเมิน และปรับปรุงแผนงานการจัดการภาวะฉุกเฉินให้เป็นปัจจุบัน',
+        versionText: 'ฉบับปรับปรุง: 14 มีนาคม 2019',
+        saved: 'บันทึกแล้ว',
+        btnVault: 'คลังเอกสารอ้างอิง',
+        btnCsv: 'ส่งออก CSV',
+        btnJson: 'สำรอง JSON',
+        btnFullBackup: 'สำรองข้อมูลทั้งหมด',
+        btnImport: 'นำเข้า',
+        btnPrint: 'พิมพ์ / PDF',
+        btnReset: 'ล้างข้อมูล',
+        overallProgress: 'ความคืบหน้าการปฏิบัติตามเกณฑ์โดยรวม',
+        completed: 'ดำเนินการแล้ว',
+        inProgress: 'กำลังดำเนินการ',
+        notStarted: 'ยังไม่เริ่มดำเนินการ',
+        na: 'ไม่เกี่ยวข้อง',
+        storedDocs: 'เอกสารที่จัดเก็บ',
+        allSections: 'ทุกหมวดหมู่',
+        allStatuses: 'ทุกสถานะ',
+        hasAttachments: 'มีไฟล์แนบ',
+        searchPlaceholder: 'ค้นหารายการตรวจสอบ สถานที่จัดเก็บ หรือชื่อไฟล์แนบ...',
+        expandAll: 'ขยายทั้งหมด',
+        collapseAll: 'ยุบทั้งหมด',
+        refLabel: 'เอกสารอ้างอิง / สถานที่จัดเก็บ',
+        refPlaceholder: 'เช่น ภาคผนวก ก, แฟ้มที่ 1',
+        statusLabel: 'สถานะ',
+        attachFileBtn: '+ แนบไฟล์',
+        linkExistingBtn: '+ เชื่อมโยงจากคลัง',
+        dropHintRow: 'วางไฟล์ที่นี่เพื่อแนบเอกสาร',
+        subItemsLabel: 'รายการย่อย',
+        emptyState: 'ไม่พบรายการตรวจสอบที่ตรงกับเงื่อนไขการค้นหา',
+        // Vault UI
+        vaultTitle: 'คลังจัดเก็บเอกสารอ้างอิงภายในเครื่อง (IndexedDB)',
+        vaultSubtitle: 'จัดเก็บไฟล์ไว้ในเบราว์เซอร์ของคุณโดยตรง — ไม่มีการอัปโหลดไปยังเซิร์ฟเวอร์ภายนอก',
+        vaultDropTitle: 'คลิกเพื่ออัปโหลด หรือลากและวางเอกสารอ้างอิงที่นี่',
+        vaultDropHint: 'รองรับไฟล์ PDF, Word, Excel, รูปภาพ, ข้อความ, CSV — จัดเก็บแบบออฟไลน์ในเครื่อง',
+        vaultSearchPlaceholder: 'ค้นหาไฟล์ที่จัดเก็บตามชื่อไฟล์หรือคำอธิบาย...',
+        vaultFilterAll: 'เอกสารที่จัดเก็บทั้งหมด',
+        vaultFilterUnlinked: 'เอกสารที่ยังไม่เชื่อมโยงรายการ',
+        vaultTagPlaceholder: 'เพิ่มคำอธิบาย / ป้ายกำกับ...',
+        vaultAssignItems: 'เชื่อมโยงรายการ',
+        vaultDeleteDoc: 'ลบไฟล์',
+        vaultEmpty: 'ยังไม่มีเอกสารอ้างอิงจัดเก็บในคลัง สามารถอัปโหลดด้านบนหรือแนบไฟล์ในแต่ละหัวข้อได้ทันที',
+        vaultCloseBtn: 'เสร็จสิ้น',
+        // Link Modal
+        linkModalTitleSelectDocs: 'เลือกเอกสารจากคลังเพื่อเชื่อมโยงกับรายการนี้',
+        linkModalTitleSelectItems: 'เลือกหัวข้อรายการตรวจสอบเพื่อเชื่อมโยงเอกสาร',
+        linkModalNoDocs: 'ยังไม่มีเอกสารในคลัง กรุณากด "+ แนบไฟล์" เพื่ออัปโหลดเอกสารก่อน',
+        linkModalDone: 'เสร็จสิ้น',
+        // Preview Modal
+        previewDownload: 'ดาวน์โหลดไฟล์',
+        previewOfficeFallback: 'เบราว์เซอร์ไม่สามารถแสดงตัวอย่างไฟล์ประเภทนี้ได้โดยตรง กรุณากดดาวน์โหลดเพื่อเปิดไฟล์ในเครื่องของคุณ',
+        // Reset Modal
+        modalResetTitle: 'ยืนยันการล้างข้อมูลและคลังเอกสารทั้งหมด?',
+        modalResetDesc: 'การดำเนินการนี้จะลบสถานะ ข้อความอ้างอิง เครื่องหมายรายการย่อย และไฟล์เอกสารทั้งหมดที่จัดเก็บไว้ในเครื่อง และไม่สามารถกู้คืนได้',
+        modalCancel: 'ยกเลิก',
+        modalConfirm: 'ล้างข้อมูลทั้งหมด',
+        // Toasts
+        toastCsv: 'ส่งออกไฟล์ CSV (ภาษาไทย) เรียบร้อยแล้ว',
+        toastJsonExport: 'ดาวน์โหลดไฟล์สำรอง JSON เรียบร้อยแล้ว',
+        toastFullBackupExport: 'ดาวน์โหลดไฟล์สำรองข้อมูลทั้งหมดพร้อมเอกสารแนบเรียบร้อยแล้ว',
+        toastJsonImportOk: 'กู้คืนข้อมูลสำรองเรียบร้อยแล้ว',
+        toastJsonImportErr: 'ไฟล์สำรองข้อมูลไม่ถูกต้อง',
+        toastFileAttached: (n) => `จัดเก็บและแนบเอกสารจำนวน ${n} ไฟล์เรียบร้อยแล้ว`,
+        toastDocDeleted: 'ลบเอกสารออกจากคลังเรียบร้อยแล้ว',
+        toastReset: 'ล้างข้อมูลรายการตรวจสอบและคลังเอกสารเรียบร้อยแล้ว',
+        statSubtext: (done, applicable, total) => `ดำเนินการแล้ว ${done} จาก ${applicable} รายการที่เกี่ยวข้อง (ทั้งหมด ${total} รายการ)`,
+        filesCountLabel: (count, sizeStr) => `${count} ไฟล์ • ${sizeStr}`,
+        printColComponent: 'องค์ประกอบของแผนงาน',
+        printColRef: 'เอกสารอ้างอิง / สถานที่จัดเก็บ และไฟล์แนบ',
+        printColStatus: 'สถานะ',
+        printAttachedPrefix: 'ไฟล์แนบในระบบ:',
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE BILINGUAL CHECKLIST DATA (ALL 6 PAGES - MARCH 14, 2019)
+    // =========================================================================
+    const CHECKLIST_DATA = [
+      {
+        id: 'sec-0',
+        title: { en: 'Program Description', th: 'คำอธิบายแผนงาน' },
+        shortTitle: { en: 'Program Description', th: 'คำอธิบายแผนงาน' },
+        items: [
+          {
+            id: '0-A', code: 'A',
+            en: 'Policy and Purpose',
+            th: 'นโยบายและวัตถุประสงค์',
+            subs: []
+          },
+          {
+            id: '0-B', code: 'B',
+            en: 'Approval Signatures (CEO/President and Chief of Medical Staff)',
+            th: 'ลายมือชื่อผู้อนุมัติ (ประธานเจ้าหน้าที่บริหาร/ผู้อำนวยการโรงพยาบาล และประธานคณะแพทย์)',
+            subs: []
+          },
+          {
+            id: '0-C', code: 'C',
+            en: 'Scope and Applicability',
+            th: 'ขอบเขตและการนำไปใช้',
+            subs: []
+          },
+          {
+            id: '0-D', code: 'D',
+            en: 'Planning Assumptions',
+            th: 'สมมติฐานในการวางแผน',
+            subs: []
+          },
+          {
+            id: '0-E', code: 'E',
+            en: 'Authority and Responsibility',
+            th: 'อำนาจหน้าที่และความรับผิดชอบ',
+            subs: [
+              { id: '0-E-1', en: 'Safety Committee/Program Organization Chart', th: 'แผนภูมิโครงสร้างคณะกรรมการความปลอดภัย / โครงสร้างองค์กรของแผนงาน' },
+              { id: '0-E-2', en: 'Program Responsibilities', th: 'ความรับผิดชอบของแผนงาน' }
+            ]
+          },
+          {
+            id: '0-F', code: 'F',
+            en: 'Program Evaluation',
+            th: 'การประเมินผลแผนงาน',
+            subs: [
+              { id: '0-F-1', en: 'Annual Review and Update', th: 'การทบทวนและปรับปรุงแผนงานประจำปี' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec-1',
+        title: { en: '1. Mitigation', th: '1. การลดผลกระทบ' },
+        shortTitle: { en: '1. Mitigation', th: '1. การลดผลกระทบ' },
+        items: [
+          {
+            id: '1-A', code: 'A',
+            en: 'Mitigation Program Overview',
+            th: 'ภาพรวมแผนงานการลดผลกระทบ',
+            subs: []
+          },
+          {
+            id: '1-B', code: 'B',
+            en: 'Background and Community Description/Demographics',
+            th: 'ข้อมูลพื้นฐาน ลักษณะของชุมชน และข้อมูลประชากรศาสตร์',
+            subs: []
+          },
+          {
+            id: '1-C', code: 'C',
+            en: 'Hazard Vulnerability Analysis (HVA)',
+            th: 'การวิเคราะห์ความเสี่ยงและภาวะอันตราย (HVA)',
+            subs: [
+              { id: '1-C-1', en: 'Top 3-5 hazards or vulnerabilities clearly identified', th: 'ระบุภาวะอันตรายหรือจุดเปราะบาง 3–5 อันดับแรกอย่างชัดเจน' },
+              { id: '1-C-2', en: 'HVA integrated with community-wide HVAs', th: 'บูรณาการการวิเคราะห์ HVA ให้สอดคล้องกับการวิเคราะห์ HVA ในระดับชุมชน' },
+              { id: '1-C-3', en: 'Annual review and update of HVA', th: 'การทบทวนและปรับปรุงการวิเคราะห์ HVA ประจำปี' }
+            ]
+          },
+          {
+            id: '1-D', code: 'D',
+            en: 'Summary of mitigation activities to address the top 3-5 identified risks',
+            th: 'สรุปกิจกรรมการลดผลกระทบเพื่อรับมือกับความเสี่ยงที่ระบุไว้ 3–5 อันดับแรก',
+            subs: []
+          }
+        ]
+      },
+      {
+        id: 'sec-2',
+        title: { en: '2. Preparedness', th: '2. การเตรียมความพร้อม' },
+        shortTitle: { en: '2. Preparedness', th: '2. การเตรียมความพร้อม' },
+        items: [
+          {
+            id: '2-A', code: 'A',
+            en: 'Preparedness Program Overview',
+            th: 'ภาพรวมแผนงานการเตรียมความพร้อม',
+            subs: [
+              { id: '2-A-1', en: 'Emergency Operations Plan (EOP) based on the HVA and include strategies for identified emergency events', th: 'แผนปฏิบัติการภาวะฉุกเฉิน (EOP) ที่จัดทำขึ้นบนพื้นฐานของการวิเคราะห์ HVA และครอบคลุมยุทธศาสตร์สำหรับเหตุการณ์ฉุกเฉินที่ระบุไว้' }
+            ]
+          },
+          {
+            id: '2-B', code: 'B',
+            en: 'Adoption of National Incident Management System (NIMS) healthcare objectives',
+            th: 'การนำวัตถุประสงค์ด้านการดูแลสุขภาพของระบบการจัดการเหตุการณ์แห่งชาติ (NIMS) มาปรับใช้',
+            subs: []
+          },
+          {
+            id: '2-C', code: 'C',
+            en: 'Adoption of Incident Command System (ICS), such as Hospital Incident Command System (HICS)',
+            th: 'การนำระบบบัญชาการเหตุการณ์ (ICS) มาปรับใช้ เช่น ระบบบัญชาการเหตุการณ์ในโรงพยาบาล (HICS)',
+            subs: []
+          },
+          {
+            id: '2-D', code: 'D',
+            en: 'Integration of hospital plans with community wide plans',
+            th: 'การบูรณาการแผนของโรงพยาบาลเข้ากับแผนในระดับชุมชน',
+            subs: []
+          },
+          {
+            id: '2-E', code: 'E',
+            en: 'Hospital Command Center (HCC) location with primary meeting area large enough for Command and General staff to meet',
+            th: 'สถานที่ตั้งศูนย์บัญชาการเหตุการณ์ของโรงพยาบาล (HCC) ที่มีพื้นที่ประชุมหลักกว้างขวางเพียงพอสำหรับคณะผู้บัญชาการและฝ่ายอำนวยการในการประชุม',
+            subs: [
+              { id: '2-E-1', en: 'Away from main traffic areas that could be impacted from the disaster', th: 'ตั้งอยู่ห่างจากพื้นที่สัญจรหลักที่อาจได้รับผลกระทบจากภัยพิบัติ' },
+              { id: '2-E-2', en: 'Away from outer walls or other locations that could be damaged', th: 'ตั้งอยู่ห่างจากผนังด้านนอกอาคารหรือบริเวณอื่นที่อาจได้รับความเสียหาย' },
+              { id: '2-E-3', en: 'Separate larger space for staff briefing', th: 'มีพื้นที่ขนาดใหญ่แยกต่างหากสำหรับการบรรยายสรุปแก่บุคลากร' },
+              { id: '2-E-4', en: 'Separate area adjacent to the HCC for communications equipment and staff', th: 'มีพื้นที่แยกต่างหากอยู่ติดกับศูนย์ HCC สำหรับอุปกรณ์สื่อสารและเจ้าหน้าที่ด้านการสื่อสาร' },
+              { id: '2-E-5', en: 'Break-out rooms for General staff and Crisis Communications Team', th: 'มีห้องประชุมย่อยสำหรับฝ่ายอำนวยการและทีมสื่อสารในภาวะวิกฤต' },
+              { id: '2-E-6', en: 'Media area away from the HCC; All emergency areas supported by emergency power with at least 2 ports for each position located in the HCC', th: 'มีพื้นที่สำหรับสื่อมวลชนแยกห่างจากศูนย์ HCC และพื้นที่ปฏิบัติการฉุกเฉินทุกแห่งได้รับการสนับสนุนด้วยระบบไฟฟ้าสำรองฉุกเฉิน โดยมีช่องเชื่อมต่ออย่างน้อย 2 ช่องสำหรับแต่ละตำแหน่งภายในศูนย์ HCC' },
+              { id: '2-E-7', en: 'Proximity to bathroom, food, drink, rest areas', th: 'อยู่ใกล้กับห้องน้ำ อาหาร เครื่องดื่ม และพื้นที่พักผ่อน' },
+              { id: '2-E-8', en: 'All rooms and areas should be securable; access limited to authorized individuals only — Sign in and out log', th: 'ห้องและพื้นที่ทั้งหมดสามารถควบคุมความปลอดภัยได้ โดยจำกัดการเข้าถึงเฉพาะผู้ที่ได้รับอนุญาตเท่านั้น — สมุดลงทะเบียนเข้า-ออก' },
+              { id: '2-E-9', en: 'All rooms and areas should be securable; access limited to authorized individuals only — Identification such as HICS Vests and Badges with ICS Position', th: 'ห้องและพื้นที่ทั้งหมดสามารถควบคุมความปลอดภัยได้ โดยจำกัดการเข้าถึงเฉพาะผู้ที่ได้รับอนุญาตเท่านั้น — การแสดงตัวตน เช่น เสื้อกั๊ก HICS และบัตรประจำตัวที่ระบุตำแหน่งในระบบ ICS' },
+              { id: '2-E-10', en: 'Visual aids: Live TV and Internet Streaming', th: 'สื่อโสตทัศนูปกรณ์: โทรทัศน์ถ่ายทอดสดและระบบสตรีมมิงผ่านอินเทอร์เน็ต' },
+              { id: '2-E-11', en: 'Visual aids: Flip pads (Can also be used for signage)', th: 'สื่อโสตทัศนูปกรณ์: กระดานฟลิปชาร์ต (สามารถใช้ทำป้ายบอกทางหรือป้ายประกาศได้)' },
+              { id: '2-E-12', en: 'Visual aids: Dry erase boards', th: 'สื่อโสตทัศนูปกรณ์: กระดานไวท์บอร์ด' },
+              { id: '2-E-13', en: 'Visual aids: Overhead projector or monitors', th: 'สื่อโสตทัศนูปกรณ์: เครื่องฉายภาพข้ามศีรษะ (Overhead projector) หรือจอแสดงผล' },
+              { id: '2-E-14', en: 'Visual aids: Hard copies of EOP, Annexes, HICS forms, contact information and directories', th: 'สื่อโสตทัศนูปกรณ์: เอกสารฉบับพิมพ์ของแผน EOP ภาคผนวก แบบฟอร์ม HICS ข้อมูลติดต่อ และทำเนียบรายชื่อ' },
+              { id: '2-E-15', en: 'Visual aids: Uploaded versions of EOP, Annexes, HICS forms and directories on computers', th: 'สื่อโสตทัศนูปกรณ์: ไฟล์ดิจิทัลของแผน EOP ภาคผนวก แบบฟอร์ม HICS และทำเนียบรายชื่อที่อัปโหลดไว้ในเครื่องคอมพิวเตอร์' }
+            ]
+          },
+          {
+            id: '2-F', code: 'F',
+            en: 'Communication',
+            th: 'การสื่อสาร',
+            subs: [
+              { id: '2-F-1', en: 'Multiple direct dial (not IP, i.e., VOIP) phone lines — Separate for incoming and outgoing', th: 'คู่สายโทรศัพท์สายตรงหลายคู่สาย (ไม่ใช่ระบบ IP หรือ VOIP) — แยกสายสำหรับโทรเข้าและโทรออก' },
+              { id: '2-F-2', en: 'Cell phones for disaster purposes: Smart phones can also be used as Hot Spots', th: 'โทรศัพท์เคลื่อนที่สำหรับใช้ในภาวะภัยพิบัติ: สมาร์ตโฟนสามารถนำมาใช้เป็นจุดกระจายสัญญาณอินเทอร์เน็ต (Hot Spots) ได้' },
+              { id: '2-F-3', en: 'Cell phones for disaster purposes: Pre-programmed with critical contacts (i.e., phone numbers and email addresses, HICS forms, CAHAN, Everbridge)', th: 'โทรศัพท์เคลื่อนที่สำหรับใช้ในภาวะภัยพิบัติ: บันทึกข้อมูลติดต่อที่สำคัญไว้ล่วงหน้า (หมายเลขโทรศัพท์และที่อยู่อีเมล แบบฟอร์ม HICS ระบบ CAHAN และระบบ Everbridge)' },
+              { id: '2-F-4', en: 'Cell phones for disaster purposes: Communication Apps such as WhatsApp and JPS VIA', th: 'โทรศัพท์เคลื่อนที่สำหรับใช้ในภาวะภัยพิบัติ: แอปพลิเคชันการสื่อสาร เช่น WhatsApp และ JPS VIA' },
+              { id: '2-F-5', en: 'Radios for communications between hospitals or emergency agencies (Consider antennae and portable systems for evacuation): 800MHz or 900MHz', th: 'วิทยุสื่อสารสำหรับการติดต่อระหว่างโรงพยาบาลหรือหน่วยงานฉุกเฉิน (พิจารณาเสาอากาศและระบบแบบพกพาสำหรับการอพยพ): คลื่นความถี่ 800MHz หรือ 900MHz' },
+              { id: '2-F-6', en: 'Radios for communications between hospitals or emergency agencies: HEAR Radio', th: 'วิทยุสื่อสารสำหรับการติดต่อระหว่างโรงพยาบาลหรือหน่วยงานฉุกเฉิน: วิทยุระบบ HEAR (HEAR Radio)' },
+              { id: '2-F-7', en: 'Radios for communications between hospitals or emergency agencies: Satellite telephone', th: 'วิทยุสื่อสารสำหรับการติดต่อระหว่างโรงพยาบาลหรือหน่วยงานฉุกเฉิน: โทรศัพท์ดาวเทียม' },
+              { id: '2-F-8', en: 'Radios for communications between hospitals or emergency agencies: HAM Radios with email capabilities', th: 'วิทยุสื่อสารสำหรับการติดต่อระหว่างโรงพยาบาลหรือหน่วยงานฉุกเฉิน: วิทยุสมัครเล่น (HAM Radios) ที่สามารถรับ-ส่งอีเมลได้' },
+              { id: '2-F-9', en: 'Portable handheld radios for internal use; may need antennae/repeater — Separate frequencies for essential groups, such as Security, Facilities, and Incident Command', th: 'วิทยุสื่อสารแบบพกพาสำหรับใช้ภายในหน่วยงาน (อาจจำเป็นต้องใช้เสาอากาศหรือเครื่องทวนสัญญาณ) — แยกคลื่นความถี่สำหรับกลุ่มงานสำคัญ เช่น ฝ่ายรักษาความปลอดภัย ฝ่ายอาคารสถานที่ และฝ่ายบัญชาการเหตุการณ์' },
+              { id: '2-F-10', en: 'Overhead system; ensure operational in case of network failure', th: 'ระบบเสียงตามสายภายในอาคาร โดยต้องตรวจสอบให้มั่นใจว่าสามารถใช้งานได้ในกรณีที่เครือข่ายล่ม' },
+              { id: '2-F-11', en: 'Mass telephone notification systems, such as Everbridge, Send Word Now', th: 'ระบบแจ้งเตือนทางโทรศัพท์แบบกลุ่มขนาดใหญ่ เช่น Everbridge, Send Word Now' },
+              { id: '2-F-12', en: 'Internet access for critical systems: Medical Safety Data Sheet (MSDS) information', th: 'การเข้าถึงอินเทอร์เน็ตสำหรับระบบงานสำคัญ: ข้อมูลเอกสารความปลอดภัยของสารเคมีทางการแพทย์ (MSDS)' },
+              { id: '2-F-13', en: 'Internet access for critical systems: Maps, Weather, and Roadway status', th: 'การเข้าถึงอินเทอร์เน็ตสำหรับระบบงานสำคัญ: แผนที่ สภาพอากาศ และสภาพการจราจรและเส้นทางคมนาคม' },
+              { id: '2-F-14', en: 'Social media: Facebook, Twitter, and Special apps, such as NIXLE', th: 'สื่อสังคมออนไลน์: Facebook, Twitter และแอปพลิเคชันเฉพาะทาง เช่น NIXLE' },
+              { id: '2-F-15', en: 'Multiple computers: Non-network printers that can be accessed by the HCC', th: 'เครื่องคอมพิวเตอร์หลายเครื่อง: เครื่องพิมพ์แบบไม่ผ่านเครือข่ายที่ศูนย์ HCC สามารถเข้าถึงและใช้งานได้' },
+              { id: '2-F-16', en: 'Multiple computers: Internet file share system, Hot Spots for accessing the Internet, and Encrypted flash drives if information has to be shared', th: 'เครื่องคอมพิวเตอร์หลายเครื่อง: ระบบแชร์ไฟล์ผ่านอินเทอร์เน็ต จุดกระจายสัญญาณ (Hot Spots) สำหรับเข้าถึงอินเทอร์เน็ต และแฟลชไดรฟ์ที่มีการเข้ารหัสในกรณีที่จำเป็นต้องส่งต่อข้อมูล' }
+            ]
+          },
+          {
+            id: '2-G', code: 'G',
+            en: 'Memoranda of Understanding (MOU), contracts, and other agreements related to providing emergency support, such as generators, fuel, supplies. Or other resources for emergency response.',
+            th: 'บันทึกข้อตกลงความร่วมมือ (MOU) สัญญา และข้อตกลงอื่น ๆ ที่เกี่ยวข้องกับการสนับสนุนในภาวะฉุกเฉิน เช่น เครื่องกำเนิดไฟฟ้า เชื้อเพลิง เวชภัณฑ์ หรือทรัพยากรอื่น ๆ เพื่อการตอบโต้ภาวะฉุกเฉิน',
+            subs: []
+          },
+          {
+            id: '2-H', code: 'H',
+            en: 'Training Programs, (such as new employee orientation, NIMS training [IS course records], HICS training records, decontamination training records, community training, and other)',
+            th: 'แผนงานการฝึกอบรม (เช่น การปฐมนิเทศบุคลากรใหม่ การฝึกอบรมระบบ NIMS [ประวัติการเข้าอบรมหลักสูตร IS] ประวัติการฝึกอบรมระบบ HICS ประวัติการฝึกอบรมการชำระล้างการปนเปื้อน การฝึกอบรมร่วมกับชุมชน และอื่น ๆ)',
+            subs: []
+          },
+          {
+            id: '2-I', code: 'I',
+            en: 'Documentation of Drills/Exercises',
+            th: 'เอกสารหลักฐานการฝึกซ้อมและการปฏิบัติการจำลอง',
+            subs: [
+              { id: '2-I-1', en: 'Exercise summaries', th: 'สรุปผลการฝึกซ้อม' },
+              { id: '2-I-2', en: 'Incident Action Plans', th: 'แผนปฏิบัติการตอบโต้เหตุการณ์ (Incident Action Plans)' },
+              { id: '2-I-3', en: 'Evaluation (After Action Reports)', th: 'การประเมินผล (รายงานสรุปผลการปฏิบัติงานหลังเกิดเหตุการณ์: After Action Reports)' },
+              { id: '2-I-4', en: 'Improvement Plans (Corrective Action Plans)', th: 'แผนการปรับปรุงพัฒนา (แผนการดำเนินการแก้ไขปรับปรุง: Corrective Action Plans)' }
+            ]
+          },
+          {
+            id: '2-J', code: 'J',
+            en: 'Business Continuity (BCP)/Continuity of Operations Plan (COOP)',
+            th: 'แผนความต่อเนื่องทางธุรกิจ (BCP) / แผนความต่อเนื่องในการดำเนินงาน (COOP)',
+            subs: [
+              { id: '2-J-1', en: 'Identify essential functions, systems, skill sets and response assignments', th: 'ระบุภารกิจหลัก ระบบงาน ชุดทักษะ และการมอบหมายหน้าที่ในการตอบโต้ที่จำเป็น' },
+              { id: '2-J-2', en: 'Plan for essential functions and systems (such as back-up facilities/systems, telecommuting, etc.) Note: The hospital BCP does not have to be incorporated into the EMP but should be referenced', th: 'วางแผนรองรับภารกิจหลักและระบบงานที่จำเป็น (เช่น สถานที่/ระบบสำรอง การปฏิบัติงานจากระยะไกล เป็นต้น) หมายเหตุ: ไม่จำเป็นต้องนำแผน BCP ของโรงพยาบาลมารวมไว้ในแผนงาน EMP แต่ควรมีการระบุอ้างอิงไว้' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec-3',
+        title: { en: '3. Response (EOP)', th: '3. การตอบโต้ภาวะฉุกเฉิน (EOP)' },
+        shortTitle: { en: '3. Response (EOP)', th: '3. การตอบโต้ภาวะฉุกเฉิน' },
+        items: [
+          {
+            id: '3-A', code: 'A',
+            en: 'Response Program Overview',
+            th: 'ภาพรวมแผนงานการตอบโต้ภาวะฉุกเฉิน',
+            subs: []
+          },
+          {
+            id: '3-B', code: 'B',
+            en: 'Initiation and Termination of the Emergency Operations Plan',
+            th: 'การประกาศเริ่มใช้และการยุติการใช้แผนปฏิบัติการภาวะฉุกเฉิน (EOP)',
+            subs: []
+          },
+          {
+            id: '3-C', code: 'C',
+            en: 'Activation of the Hospital Command Center (HCC)',
+            th: 'การเปิดใช้งานศูนย์บัญชาการเหตุการณ์ของโรงพยาบาล (HCC)',
+            subs: []
+          },
+          {
+            id: '3-D', code: 'D',
+            en: 'HICS reference materials',
+            th: 'เอกสารอ้างอิงระบบ HICS',
+            subs: [
+              { id: '3-D-1', en: 'Job Action Sheets', th: 'ใบปฏิบัติงานตามตำแหน่ง (Job Action Sheets)' },
+              { id: '3-D-2', en: 'Incident Planning Guides', th: 'คู่มือการวางแผนรับมือเหตุการณ์ (Incident Planning Guides)' },
+              { id: '3-D-3', en: 'Incident Response Guides', th: 'คู่มือการตอบโต้เหตุการณ์ (Incident Response Guides)' },
+              { id: '3-D-4', en: 'HICS forms - Incident Action Plan and Incident Documentation', th: 'แบบฟอร์ม HICS – แผนปฏิบัติการตอบโต้เหตุการณ์และการบันทึกข้อมูลเหตุการณ์' }
+            ]
+          },
+          {
+            id: '3-E', code: 'E',
+            en: 'Hospital Emergency Codes',
+            th: 'รหัสภาวะฉุกเฉินของโรงพยาบาล (Hospital Emergency Codes)',
+            subs: []
+          },
+          {
+            id: '3-F', code: 'F',
+            en: 'Specific Response Plans including top 3-5 HVA vulnerabilities (such as earthquake, evacuation, pandemic). Event specific plans may be incorporated into the EOP, be an addendum, or include policies, procedures and protocols referenced in the EOP',
+            th: 'แผนการตอบโต้เฉพาะเหตุการณ์ ซึ่งครอบคลุมความเสี่ยงจากการวิเคราะห์ HVA 3–5 อันดับแรก (เช่น แผ่นดินไหว การอพยพ โรคระบาดใหญ่) ทั้งนี้ แผนเฉพาะเหตุการณ์อาจรวมอยู่ในแผน EOP จัดทำเป็นภาคผนวก หรือประกอบด้วยนโยบาย ขั้นตอนการปฏิบัติงาน และแนวทางปฏิบัติที่อ้างอิงไว้ในแผน EOP',
+            subs: []
+          },
+          {
+            id: '3-G', code: 'G',
+            en: 'Emergency response plans address patient populations, including, but not limited to persons at risk for the type of services the hospital has the ability to provide in an emergency',
+            th: 'แผนการตอบโต้ภาวะฉุกเฉินที่ครอบคลุมกลุ่มผู้ป่วย ซึ่งรวมถึงแต่ไม่จำกัดเฉพาะบุคคลกลุ่มเสี่ยงตามประเภทของบริการที่โรงพยาบาลมีศักยภาพในการให้บริการในภาวะฉุกเฉิน',
+            subs: []
+          },
+          {
+            id: '3-H', code: 'H',
+            en: 'Hospital Surge/Expansion plans (see CHA Surge Planning Checklist)',
+            th: 'แผนการรองรับผู้ป่วยจำนวนมาก / การขยายขีดความสามารถของโรงพยาบาล (ดูรายการตรวจสอบการวางแผนรองรับผู้ป่วยจำนวนมากของ CHA)',
+            subs: []
+          },
+          {
+            id: '3-I', code: 'I',
+            en: 'Communications Systems (primary and redundant) (may be incorporated into the Communications Strategies sections)',
+            th: 'ระบบการสื่อสาร (ระบบหลักและระบบสำรอง) (อาจรวมอยู่ในหัวข้อยุทธศาสตร์การสื่อสาร)',
+            subs: [
+              { id: '3-I-1', en: 'California Health Alert Network (CAHAN)', th: 'เครือข่ายแจ้งเตือนด้านสุขภาพแห่งรัฐแคลิฟอร์เนีย (CAHAN)' },
+              { id: '3-I-2', en: 'HAM radio', th: 'วิทยุสมัครเล่น (HAM radio)' },
+              { id: '3-I-3', en: 'EMSystem, ReddiNet, Live Process, WebEOC', th: 'ระบบ EMSystem, ReddiNet, Live Process, WebEOC' },
+              { id: '3-I-4', en: 'Other tools (phones, cell phones, satellite, email, radios, etc.)', th: 'เครื่องมืออื่น ๆ (โทรศัพท์ โทรศัพท์เคลื่อนที่ ดาวเทียม อีเมล วิทยุสื่อสาร เป็นต้น)' }
+            ]
+          },
+          {
+            id: '3-J', code: 'J',
+            en: 'Emergency Communications Strategies',
+            th: 'ยุทธศาสตร์การสื่อสารในภาวะฉุกเฉิน',
+            subs: [
+              { id: '3-J-1', en: 'Staff notification that emergency response procedures have been initiated', th: 'การแจ้งเตือนบุคลากรว่าได้เริ่มดำเนินการตามขั้นตอนการตอบโต้ภาวะฉุกเฉินแล้ว' },
+              { id: '3-J-2', en: 'Ongoing communications with Staff/Medical Staff', th: 'การสื่อสารอย่างต่อเนื่องกับบุคลากรและคณะแพทย์' },
+              { id: '3-J-3', en: 'Communication with community (Medical and Health Operational Area Coordinator – MHOAC, EOC/DOC, other healthcare facilities, etc.) This should include a process for cooperation and collaboration with local, tribal, regional, State and Federal emergency preparedness officials’ efforts to maintain an integrated response during a disaster or emergency situation, including documentation of the hospitals’ efforts to contact such officials.', th: 'การสื่อสารกับชุมชน (ผู้ประสานงานพื้นที่ปฏิบัติการทางการแพทย์และสาธารณสุข – MHOAC, ศูนย์ EOC/DOC, สถานพยาบาลอื่น ๆ เป็นต้น) ทั้งนี้ ควรมีกระบวนการประสานงานและความร่วมมือกับเจ้าหน้าที่เตรียมความพร้อมในภาวะฉุกเฉินระดับท้องถิ่น ชนเผ่า ภูมิภาค มลรัฐ และรัฐบาลกลาง เพื่อรักษาการตอบโต้แบบบูรณาการระหว่างเกิดภัยพิบัติหรือสถานการณ์ฉุกเฉิน รวมถึงการจัดทำเอกสารบันทึกความพยายามของโรงพยาบาลในการติดต่อเจ้าหน้าที่ดังกล่าว' },
+              { id: '3-J-4', en: 'Hospital status/capacity', th: 'สถานะและขีดความสามารถในการรองรับของโรงพยาบาล' },
+              { id: '3-J-5', en: 'Event management', th: 'การจัดการเหตุการณ์' },
+              { id: '3-J-6', en: 'Patient management', th: 'การจัดการผู้ป่วย' },
+              { id: '3-J-7', en: 'Resource requesting/sharing', th: 'การร้องขอและการแบ่งปันทรัพยากร' },
+              { id: '3-J-8', en: 'Patient/Victim tracking', th: 'การติดตามตัวผู้ป่วยและผู้ประสบภัย' }
+            ]
+          },
+          {
+            id: '3-K', code: 'K',
+            en: 'Communication with patients and their families (including patient relocation information)',
+            th: 'การสื่อสารกับผู้ป่วยและครอบครัว (รวมถึงข้อมูลการเคลื่อนย้ายผู้ป่วย)',
+            subs: []
+          },
+          {
+            id: '3-L', code: 'L',
+            en: 'Communication with the Media',
+            th: 'การสื่อสารกับสื่อมวลชน',
+            subs: []
+          },
+          {
+            id: '3-M', code: 'M',
+            en: 'Communication with supply, service and equipment vendors (including afterhours/holidays)',
+            th: 'การสื่อสารกับผู้จำหน่ายเวชภัณฑ์ ผู้ให้บริการ และผู้จัดหาอุปกรณ์ (รวมถึงนอกเวลาทำการและวันหยุด)',
+            subs: []
+          },
+          {
+            id: '3-N', code: 'N',
+            en: 'Communication and contact information for other healthcare organizations',
+            th: 'การสื่อสารและข้อมูลติดต่อสำหรับองค์กรด้านการดูแลสุขภาพอื่น ๆ',
+            subs: []
+          },
+          {
+            id: '3-O', code: 'O',
+            en: 'Circumstances in which patient names/information will be shared with Third Parties (community partners) and how',
+            th: 'เงื่อนไขและวิธีการในการแบ่งปันชื่อหรือข้อมูลผู้ป่วยให้แก่บุคคลที่สาม (พันธมิตรในชุมชน)',
+            subs: []
+          },
+          {
+            id: '3-P', code: 'P',
+            en: 'Communication with Alternative Care Sites (such as hospital expansion sites and government authorized Alternate Care Sites)',
+            th: 'การสื่อสารกับสถานที่ดูแลรักษาทางเลือก (Alternative Care Sites) (เช่น พื้นที่ขยายของโรงพยาบาล และสถานที่ดูแลรักษาทางเลือกที่ได้รับอนุญาตจากภาครัฐ)',
+            subs: []
+          },
+          {
+            id: '3-Q', code: 'Q',
+            en: 'Management of Resources and Assets',
+            th: 'การจัดการทรัพยากรและทรัพย์สิน',
+            subs: [
+              { id: '3-Q-1', en: 'Inventory/acquisition/monitor/replenishment of assets and resources from vendors, partners or caches (such as fuel, food/water, pharmaceuticals, medical supplies/equipment, linens, personal protective equipment) This should include the provision of subsistence needs for staff and patients, whether they evacuate or shelter in place', th: 'การจัดทำบัญชีคุม การจัดหา การติดตาม และการเติมเต็มทรัพย์สินและทรัพยากรจากผู้จำหน่าย พันธมิตร หรือคลังสำรอง (เช่น เชื้อเพลิง อาหาร/น้ำดื่ม ยา เวชภัณฑ์/อุปกรณ์ทางการแพทย์ ผ้าสำหรับผู้ป่วย อุปกรณ์ป้องกันอันตรายส่วนบุคคล) ทั้งนี้ ต้องครอบคลุมการจัดหาปัจจัยยังชีพที่จำเป็นสำหรับบุคลากรและผู้ป่วย ไม่ว่าจะเป็นกรณีการอพยพหรือการหลบภัยในสถานที่ (Shelter in place)' },
+              { id: '3-Q-2', en: '(i) food, water, medical and pharmaceutical supplies', th: '(i) อาหาร น้ำดื่ม เวชภัณฑ์ และยา' },
+              { id: '3-Q-3', en: '(ii) alternate sources of energy to maintain: (A) temperatures to protect patient health and safety and for safe and sanitary storage of provisions', th: '(ii) แหล่งพลังงานสำรองเพื่อรักษาระบบต่าง ๆ ได้แก่ (A) อุณหภูมิที่เหมาะสมเพื่อคุ้มครองสุขภาพและความปลอดภัยของผู้ป่วย รวมถึงการจัดเก็บเสบียงและเวชภัณฑ์อย่างปลอดภัยและถูกสุขลักษณะ' },
+              { id: '3-Q-4', en: '(ii)(B) emergency lighting', th: '(ii)(B) ระบบไฟส่องสว่างฉุกเฉิน' },
+              { id: '3-Q-5', en: '(ii)(C) fire detection, extinguishing, and alarm systems', th: '(ii)(C) ระบบตรวจจับอัคคีภัย ระบบดับเพลิง และระบบสัญญาณแจ้งเหตุเพลิงไหม้' },
+              { id: '3-Q-6', en: '(ii)(D) sewage and waste disposal', th: '(ii)(D) ระบบบำบัดน้ำเสียและการกำจัดของเสีย' },
+              { id: '3-Q-7', en: 'Sustainability of operations with external support', th: 'ความต่อเนื่องของการปฏิบัติงานโดยได้รับการสนับสนุนจากภายนอก' }
+            ]
+          },
+          {
+            id: '3-R', code: 'R',
+            en: 'How the organization will share resources and assets with other healthcare organizations',
+            th: 'แนวทางการแบ่งปันทรัพยากรและทรัพย์สินขององค์กรร่วมกับองค์กรด้านการดูแลสุขภาพอื่น ๆ',
+            subs: []
+          },
+          {
+            id: '3-S', code: 'S',
+            en: 'Hospital Resource Directory (HICS Form 258)',
+            th: 'ทำเนียบทรัพยากรของโรงพยาบาล (แบบฟอร์ม HICS 258)',
+            subs: []
+          },
+          {
+            id: '3-T', code: 'T',
+            en: 'Transporting patients, records, staff, supplies during an evacuation',
+            th: 'การเคลื่อนย้ายผู้ป่วย เวชระเบียน บุคลากร และเวชภัณฑ์ระหว่างการอพยพ',
+            subs: []
+          },
+          {
+            id: '3-U', code: 'U',
+            en: 'Management of Safety and Security',
+            th: 'การจัดการด้านความปลอดภัยและการรักษาความปลอดภัย',
+            subs: [
+              { id: '3-U-1', en: 'Establishment of internal safety and security', th: 'การจัดตั้งระบบความปลอดภัยและการรักษาความปลอดภัยภายใน' },
+              { id: '3-U-2', en: 'Control access and movement (people and vehicles)', th: 'การควบคุมการเข้า-ออกและการสัญจร (ทั้งบุคคลและยานพาหนะ)' },
+              { id: '3-U-3', en: 'Roles and coordination of security activities with community agencies (Private Security, Law Enforcement, National Guard)', th: 'บทบาทและการประสานงานด้านการรักษาความปลอดภัยร่วมกับหน่วยงานในชุมชน (บริษัทรักษาความปลอดภัยเอกชน หน่วยงานบังคับใช้กฎหมาย และกองกำลังพิทักษ์มาตุภูมิ)' },
+              { id: '3-U-4', en: 'Management of hazardous materials and waste', th: 'การจัดการวัตถุอันตรายและของเสียอันตราย' },
+              { id: '3-U-5', en: 'Provision for Radioactive/Biological/Chemical isolation and decontamination', th: 'การจัดเตรียมพื้นที่แยกกักและการชำระล้างการปนเปื้อนทางรังสี ชีวภาพ และเคมี' }
+            ]
+          },
+          {
+            id: '3-V', code: 'V',
+            en: 'Management of Workforce Roles and Responsibilities',
+            th: 'การจัดการบทบาทและความรับผิดชอบของบุคลากร',
+            subs: [
+              { id: '3-V-1', en: 'Define Staff/Medical Staff roles and responsibilities during an activation', th: 'กำหนดบทบาทและความรับผิดชอบของบุคลากรและคณะแพทย์ในระหว่างการประกาศใช้แผน' },
+              { id: '3-V-2', en: 'Process for assigning staff to essential functions', th: 'กระบวนการมอบหมายบุคลากรให้ปฏิบัติหน้าที่ในภารกิจหลัก' },
+              { id: '3-V-3', en: 'Reporting instructions', th: 'คำแนะนำในการรายงานตัว' },
+              { id: '3-V-4', en: 'Staff support (such as food, water, hygiene, respite, medical, behavioral health, dependent care, housing/shelter, family plans, pet care)', th: 'การสนับสนุนบุคลากร (เช่น อาหาร น้ำดื่ม สุขอนามัย การพักผ่อน การดูแลรักษาพยาบาล สุขภาพจิตและพฤติกรรม การดูแลผู้อยู่ในอุปการะ ที่พักอาศัย/ที่พักพิง แผนครอบครัว และการดูแลสัตว์เลี้ยง)' },
+              { id: '3-V-5', en: 'Staff Training', th: 'การฝึกอบรมบุคลากร' },
+              { id: '3-V-6', en: 'Written communication with Medical Staff regarding roles and reporting instructions', th: 'การสื่อสารเป็นลายลักษณ์อักษรกับคณะแพทย์เกี่ยวกับบทบาทและคำแนะนำในการรายงานตัว' },
+              { id: '3-V-7', en: 'Emergency credentialing of Licensed Independent Practitioners', th: 'การตรวจสอบและรับรองคุณวุฒิในภาวะฉุกเฉินสำหรับผู้ประกอบวิชาชีพเวชกรรมที่มีใบอนุญาตและปฏิบัติงานอย่างอิสระ (Licensed Independent Practitioners)' },
+              { id: '3-V-8', en: 'Acceptance and use of staff from other healthcare organizations', th: 'การรับเข้าและการมอบหมายงานแก่บุคลากรจากองค์กรด้านการดูแลสุขภาพอื่น' },
+              { id: '3-V-9', en: 'Acceptance and use of volunteers (clinical and non-clinical)', th: 'การรับเข้าและการมอบหมายงานแก่อาสาสมัคร (ทั้งสายคลินิกและไม่ใช่สายคลินิก)' },
+              { id: '3-V-10', en: 'Identification of workforce (such as ID badges, vests, wristbands)', th: 'การแสดงตัวตนของบุคลากร (เช่น บัตรประจำตัว เสื้อกั๊ก สายรัดข้อมือ)' }
+            ]
+          },
+          {
+            id: '3-W', code: 'W',
+            en: 'Management of Utilities, provision, sustainability, and alternate means of providing:',
+            th: 'การจัดการระบบสาธารณูปโภค การจัดหา ความต่อเนื่อง และวิธีการจัดหาสำรองสำหรับ:',
+            subs: [
+              { id: '3-W-1', en: 'Electricity', th: 'ไฟฟ้า' },
+              { id: '3-W-2', en: 'Potable Water', th: 'น้ำอุปโภคบริโภค (น้ำดื่ม)' },
+              { id: '3-W-3', en: 'Non-Potable Water', th: 'น้ำใช้ทั่วไป (ไม่ใช่น้ำดื่ม)' },
+              { id: '3-W-4', en: 'Fuel', th: 'เชื้อเพลิง' },
+              { id: '3-W-5', en: 'Medical Gas/Vacuum systems', th: 'ระบบก๊าซทางการแพทย์และระบบสุญญากาศ' },
+              { id: '3-W-6', en: 'Other essential utilities (vertical and horizontal transport, heating and cooling systems, steam for sterilization)', th: 'ระบบสาธารณูปโภคที่จำเป็นอื่น ๆ (ระบบขนส่งแนวตั้งและแนวนอน ระบบทำความร้อนและความเย็น และระบบไอน้ำสำหรับการทำให้ปราศจากเชื้อ)' }
+            ]
+          },
+          {
+            id: '3-X', code: 'X',
+            en: 'Management of Clinical and Support Activities',
+            th: 'การจัดการกิจกรรมทางคลินิกและกิจกรรมสนับสนุน',
+            subs: [
+              { id: '3-X-1', en: 'Management of patient clinical activities (such as Triage, Treatment Areas, Scheduling, Admission, Potential rapid discharge and transfer)', th: 'การจัดการกิจกรรมทางคลินิกของผู้ป่วย (เช่น การคัดแยกผู้ป่วย พื้นที่ให้การรักษา การจัดตารางนัดหมาย การรับผู้ป่วยไว้ในโรงพยาบาล แนวทางการจำหน่ายผู้ป่วยอย่างเร่งด่วน และการส่งต่อผู้ป่วย)' },
+              { id: '3-X-2', en: 'Address the role of the hospital under a waiver declared by the Secretary, in accordance with Section 1135 of the Act', th: 'ระบุบทบาทของโรงพยาบาลภายใต้การประกาศผ่อนผันโดยรัฐมนตรี ตามมาตรา 1135 แห่งพระราชบัญญัติ (Section 1135 of the Act)' },
+              { id: '3-X-3', en: 'Evacuation (see CHA Evacuation Checklist)', th: 'การอพยพ (ดูรายการตรวจสอบการอพยพของ CHA)' },
+              { id: '3-X-4', en: 'Surge activities such as creating surge beds, cohorting patients, canceling elective procedures, etc. (see CHA Surge Planning Checklist)', th: 'กิจกรรมรองรับผู้ป่วยจำนวนมาก เช่น การจัดตั้งเตียงเสริม การจัดกลุ่มผู้ป่วยที่มีภาวะเดียวกันไว้ด้วยกัน (Cohorting) การยกเลิกหัตถการที่ไม่เร่งด่วน เป็นต้น (ดูรายการตรวจสอบการวางแผนรองรับผู้ป่วยจำนวนมากของ CHA)' },
+              { id: '3-X-5', en: 'Clinical services for Vulnerable Populations', th: 'การบริการทางคลินิกสำหรับกลุ่มประชากรเปราะบาง' },
+              { id: '3-X-6', en: 'Patient hygiene and sanitation needs', th: 'ความต้องการด้านสุขอนามัยและการสุขาภิบาลของผู้ป่วย' },
+              { id: '3-X-7', en: 'Patient behavioral health needs', th: 'ความต้องการด้านสุขภาพจิตและพฤติกรรมของผู้ป่วย' },
+              { id: '3-X-8', en: 'Decedent management/Mass Fatality procedures (see CHA Mass Fatality Checklist)', th: 'การจัดการผู้เสียชีวิต / ขั้นตอนการจัดการกรณีมีผู้เสียชีวิตจำนวนมาก (ดูรายการตรวจสอบการจัดการผู้เสียชีวิตจำนวนมากของ CHA)' },
+              { id: '3-X-9', en: 'Documentation and tracking of patient clinical and other information', th: 'การบันทึกและการติดตามข้อมูลทางคลินิกและข้อมูลอื่น ๆ ของผู้ป่วย' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec-4',
+        title: { en: '4. Recovery', th: '4. การฟื้นฟูสภาพ' },
+        shortTitle: { en: '4. Recovery', th: '4. การฟื้นฟูสภาพ' },
+        items: [
+          {
+            id: '4-A', code: 'A',
+            en: 'Initiation of demobilization/recovery activities (planning may be initiated during Response Phase)',
+            th: 'การเริ่มต้นกิจกรรมยุติการปฏิบัติการและการฟื้นฟูสภาพ (อาจเริ่มวางแผนได้ตั้งแต่ในระยะตอบโต้ภาวะฉุกเฉิน)',
+            subs: []
+          },
+          {
+            id: '4-B', code: 'B',
+            en: 'Return to normal operations (phased, approvals, priorities, checklists)',
+            th: 'การกลับคืนสู่การปฏิบัติงานตามปกติ (แบ่งเป็นระยะ การอนุมัติ การจัดลำดับความสำคัญ และรายการตรวจสอบ)',
+            subs: []
+          },
+          {
+            id: '4-C', code: 'C',
+            en: 'Event Evaluation',
+            th: 'การประเมินผลเหตุการณ์',
+            subs: [
+              { id: '4-C-1', en: 'Multi-disciplinary Incident Debriefing', th: 'การสรุปและทบทวนเหตุการณ์แบบสหสาขาวิชาชีพ (Multi-disciplinary Incident Debriefing)' },
+              { id: '4-C-2', en: 'Evaluation of Response Plans (After Action Reports)', th: 'การประเมินผลแผนการตอบโต้ภาวะฉุกเฉิน (รายงานสรุปผลการปฏิบัติงานหลังเกิดเหตุการณ์: After Action Reports)' },
+              { id: '4-C-3', en: 'Improvement plans/EOP update (Corrective Action Plans)', th: 'แผนการปรับปรุงพัฒนา / การปรับปรุงแผน EOP (แผนการดำเนินการแก้ไขปรับปรุง: Corrective Action Plans)' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Flatten item lookup map for fast code/title access
+    const ITEM_LOOKUP = {};
+    CHECKLIST_DATA.forEach(sec => {
+      sec.items.forEach(it => {
+        ITEM_LOOKUP[it.id] = { ...it, sectionId: sec.id, sectionTitle: sec.title };
+      });
+    });
+
+    // =========================================================================
+    // 3. INDEXEDDB DOCUMENT VAULT ENGINE (CHA_EMP_DocumentVault)
+    // =========================================================================
+    const DB_NAME = 'CHA_EMP_DocumentVault';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'documents';
+
+    let dbInstance = null;
+    let vaultDocs = []; // In-memory cache of stored documents: { id, name, type, size, uploadedAt, tag, linkedItemIds, blob }
+
+    function initVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          console.warn('IndexedDB not supported in this browser.');
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = (e) => {
+          console.error('IndexedDB open error:', e.target.error);
+          reject(e.target.error);
+        };
+      });
+    }
+
+    function loadAllVaultDocs() {
+      return new Promise((resolve) => {
+        if (!dbInstance) {
+          vaultDocs = [];
+          resolve(vaultDocs);
+          return;
+        }
+        const tx = dbInstance.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          vaultDocs = (req.result || []).sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+          resolve(vaultDocs);
+        };
+        req.onerror = () => {
+          vaultDocs = [];
+          resolve(vaultDocs);
+        };
+      });
+    }
+
+    function saveVaultDocRecord(docRecord) {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject(new Error('DB unavailable'));
+        const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(docRecord);
+        req.onsuccess = () => resolve(docRecord);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function deleteVaultDocRecord(docId) {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject(new Error('DB unavailable'));
+        const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(docId);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function clearAllVaultDocs() {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return resolve();
+        const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.clear();
+        req.onsuccess = () => {
+          vaultDocs = [];
+          resolve();
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function generateDocId() {
+      return 'doc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    async function storeFilesInVault(fileList, linkToItemId = null) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList);
+      for (const file of files) {
+        const docRecord = {
+          id: generateDocId(),
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          uploadedAt: Date.now(),
+          tag: '',
+          linkedItemIds: linkToItemId ? [linkToItemId] : [],
+          blob: file
+        };
+        await saveVaultDocRecord(docRecord);
+      }
+      await loadAllVaultDocs();
+      renderAll();
+      if (!document.getElementById('vault-modal').classList.contains('hidden')) {
+        renderVaultList();
+      }
+      showToast(UI_TEXT[state.lang].toastFileAttached(files.length));
+    }
+
+    async function toggleDocItemLink(docId, itemId) {
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc) return;
+      const links = new Set(doc.linkedItemIds || []);
+      if (links.has(itemId)) {
+        links.delete(itemId);
+      } else {
+        links.add(itemId);
+      }
+      doc.linkedItemIds = Array.from(links);
+      await saveVaultDocRecord(doc);
+      renderAll();
+      if (!document.getElementById('vault-modal').classList.contains('hidden')) {
+        renderVaultList();
+      }
+      if (!document.getElementById('link-modal').classList.contains('hidden')) {
+        renderLinkModalBody();
+      }
+    }
+
+    async function updateDocTag(docId, newTag) {
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc) return;
+      doc.tag = newTag;
+      await saveVaultDocRecord(doc);
+    }
+
+    async function deleteDocFromVault(docId) {
+      await deleteVaultDocRecord(docId);
+      await loadAllVaultDocs();
+      renderAll();
+      if (!document.getElementById('vault-modal').classList.contains('hidden')) {
+        renderVaultList();
+      }
+      showToast(UI_TEXT[state.lang].toastDocDeleted);
+    }
+
+    function downloadDocById(docId) {
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc || !doc.blob) return;
+      const url = URL.createObjectURL(doc.blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = doc.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'cha_emp_checklist_state_v2';
+
+    let state = {
+      lang: 'en',
+      activeSection: 'all',
+      statusFilter: 'all',
+      onlyWithAttachments: false,
+      searchQuery: '',
+      introOpen: true,
+      collapsedSections: {},
+      items: {},
+      subs: {}
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cha_emp_checklist_state_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.lang = parsed.lang === 'th' ? 'th' : 'en';
+          state.items = parsed.items || {};
+          state.subs = parsed.subs || {};
+          if (typeof parsed.introOpen === 'boolean') {
+            state.introOpen = parsed.introOpen;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state from localStorage:', e);
+      }
+    }
+
+    let saveTimeout = null;
+    function saveState() {
+      try {
+        const toPersist = {
+          lang: state.lang,
+          introOpen: state.introOpen,
+          items: state.items,
+          subs: state.subs
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toPersist));
+        flashSavedIndicator();
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function flashSavedIndicator() {
+      const el = document.getElementById('save-indicator');
+      if (!el) return;
+      el.classList.remove('opacity-60');
+      el.classList.add('opacity-100');
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-75');
+      }, 1500);
+    }
+
+    function getItemState(itemId) {
+      return state.items[itemId] || { status: 'not_started', ref: '' };
+    }
+
+    // =========================================================================
+    // 5. HELPER UTILITIES
+    // =========================================================================
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 KB';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function getFileBadgeMeta(doc) {
+      const name = (doc.name || '').toLowerCase();
+      const type = (doc.type || '').toLowerCase();
+      if (type.includes('pdf') || name.endsWith('.pdf')) {
+        return { ext: 'PDF', badgeClass: 'bg-rose-100 text-rose-700 border-rose-200' };
+      }
+      if (name.endsWith('.doc') || name.endsWith('.docx') || type.includes('word')) {
+        return { ext: 'DOC', badgeClass: 'bg-blue-100 text-blue-700 border-blue-200' };
+      }
+      if (name.endsWith('.xls') || name.endsWith('.xlsx') || name.endsWith('.csv') || type.includes('spreadsheet') || type.includes('excel')) {
+        return { ext: 'XLS', badgeClass: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
+      }
+      if (type.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg)$/.test(name)) {
+        return { ext: 'IMG', badgeClass: 'bg-purple-100 text-purple-700 border-purple-200' };
+      }
+      if (type.startsWith('text/') || /\.(txt|md|json|log)$/.test(name)) {
+        return { ext: 'TXT', badgeClass: 'bg-slate-200 text-slate-700 border-slate-300' };
+      }
+      return { ext: 'FILE', badgeClass: 'bg-teal-100 text-teal-700 border-teal-200' };
+    }
+
+    function getStatusMeta(status) {
+      const t = UI_TEXT[state.lang];
+      switch (status) {
+        case 'completed':
+          return { label: t.completed, badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', select: 'border-emerald-300 bg-emerald-50/70 text-emerald-800' };
+        case 'in_progress':
+          return { label: t.inProgress, badge: 'bg-amber-50 text-amber-700 border-amber-200', select: 'border-amber-300 bg-amber-50/70 text-amber-800' };
+        case 'na':
+          return { label: t.na, badge: 'bg-purple-50 text-purple-700 border-purple-200', select: 'border-purple-300 bg-purple-50/70 text-purple-800' };
+        default:
+          return { label: t.notStarted, badge: 'bg-slate-100 text-slate-600 border-slate-200', select: 'border-slate-200 bg-slate-50 text-slate-700' };
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-rose-700' : 'bg-chaNavy';
+      toast.className = `${bgClass} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/15 transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      document.documentElement.lang = lang;
+
+      // Header & Static UI Texts
+      document.getElementById('ui-app-title').textContent = t.appTitle;
+      document.getElementById('ui-org-subtitle').textContent = t.orgSubtitle;
+      document.getElementById('ui-saved-label').textContent = t.saved;
+      document.getElementById('ui-btn-vault').textContent = t.btnVault;
+      document.getElementById('ui-btn-csv').textContent = t.btnCsv;
+      document.getElementById('ui-btn-json').textContent = t.btnJson;
+      document.getElementById('ui-btn-full-backup').textContent = t.btnFullBackup;
+      document.getElementById('ui-btn-import').textContent = t.btnImport;
+      document.getElementById('ui-btn-print').textContent = t.btnPrint;
+      document.getElementById('ui-btn-reset').textContent = t.btnReset;
+
+      document.getElementById('ui-intro-heading').textContent = t.introHeading;
+      document.getElementById('ui-intro-text').textContent = t.introText;
+      document.getElementById('ui-footer-note').textContent = t.footerNote;
+      document.getElementById('ui-version-text').textContent = t.versionText;
+
+      document.getElementById('ui-overall-progress-label').textContent = t.overallProgress;
+      document.getElementById('ui-stat-completed-label').textContent = t.completed;
+      document.getElementById('ui-stat-inprogress-label').textContent = t.inProgress;
+      document.getElementById('ui-stat-notstarted-label').textContent = t.notStarted;
+      document.getElementById('ui-stat-na-label').textContent = t.na;
+      document.getElementById('ui-stat-docs-label').textContent = t.storedDocs;
+
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('ui-btn-has-attachments').textContent = t.hasAttachments;
+      document.getElementById('ui-empty-state').textContent = t.emptyState;
+
+      // Vault Modal static labels
+      document.getElementById('ui-vault-title').textContent = t.vaultTitle;
+      document.getElementById('ui-vault-subtitle').textContent = t.vaultSubtitle;
+      document.getElementById('ui-vault-drop-title').textContent = t.vaultDropTitle;
+      document.getElementById('ui-vault-drop-hint').textContent = t.vaultDropHint;
+      document.getElementById('vault-search-input').placeholder = t.vaultSearchPlaceholder;
+      document.getElementById('ui-vault-close-btn').textContent = t.vaultCloseBtn;
+      document.getElementById('ui-preview-download').textContent = t.previewDownload;
+
+      // Reset Modal texts
+      document.getElementById('ui-modal-reset-title').textContent = t.modalResetTitle;
+      document.getElementById('ui-modal-reset-desc').textContent = t.modalResetDesc;
+      document.getElementById('ui-modal-cancel').textContent = t.modalCancel;
+      document.getElementById('ui-modal-confirm').textContent = t.modalConfirm;
+
+      // Language toggle active state
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnTh = document.getElementById('btn-lang-th');
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1 text-xs font-bold rounded-md bg-white text-chaNavy shadow-sm transition-all cursor-pointer';
+        btnTh.className = 'px-3 py-1 text-xs font-medium rounded-md text-sky-200 hover:text-white transition-all cursor-pointer';
+      } else {
+        btnTh.className = 'px-3 py-1 text-xs font-bold rounded-md bg-white text-chaNavy shadow-sm transition-all cursor-pointer';
+        btnEn.className = 'px-3 py-1 text-xs font-medium rounded-md text-sky-200 hover:text-white transition-all cursor-pointer';
+      }
+
+      // Intro open/closed state
+      const introBody = document.getElementById('intro-body');
+      const introChevron = document.getElementById('intro-chevron');
+      if (state.introOpen) {
+        introBody.classList.remove('hidden');
+        introChevron.classList.add('rotate-180');
+      } else {
+        introBody.classList.add('hidden');
+        introChevron.classList.remove('rotate-180');
+      }
+
+      // Populate Status Filter Dropdown
+      const statusFilterEl = document.getElementById('status-filter');
+      statusFilterEl.innerHTML = `
+        <option value="all" ${state.statusFilter === 'all' ? 'selected' : ''}>${t.allStatuses}</option>
+        <option value="not_started" ${state.statusFilter === 'not_started' ? 'selected' : ''}>${t.notStarted}</option>
+        <option value="in_progress" ${state.statusFilter === 'in_progress' ? 'selected' : ''}>${t.inProgress}</option>
+        <option value="completed" ${state.statusFilter === 'completed' ? 'selected' : ''}>${t.completed}</option>
+        <option value="na" ${state.statusFilter === 'na' ? 'selected' : ''}>${t.na}</option>
+      `;
+
+      // Has Attachments Filter Button style
+      const btnAtt = document.getElementById('btn-filter-attachments');
+      if (state.onlyWithAttachments) {
+        btnAtt.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer bg-teal-600 text-white border-teal-600 shadow-xs';
+      } else {
+        btnAtt.className = 'inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg border transition cursor-pointer bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      }
+
+      updateExpandCollapseBtnLabel();
+      renderStatsAndPills();
+      renderChecklist();
+    }
+
+    function renderStatsAndPills() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+
+      let total = 0;
+      let completed = 0;
+      let inProgress = 0;
+      let notStarted = 0;
+      let na = 0;
+
+      const sectionStats = {};
+
+      CHECKLIST_DATA.forEach(sec => {
+        let sTotal = sec.items.length;
+        let sDone = 0;
+        let sApplicable = 0;
+        sec.items.forEach(item => {
+          total++;
+          const st = getItemState(item.id).status;
+          if (st === 'completed') { completed++; sDone++; sApplicable++; }
+          else if (st === 'in_progress') { inProgress++; sApplicable++; }
+          else if (st === 'na') { na++; }
+          else { notStarted++; sApplicable++; }
+        });
+        sectionStats[sec.id] = { done: sDone, applicable: sApplicable, total: sTotal };
+      });
+
+      const applicable = total - na;
+      const pct = applicable > 0 ? Math.round((completed / applicable) * 100) : 0;
+
+      document.getElementById('stat-percent').textContent = `${pct}%`;
+      document.getElementById('stat-progress-bar').style.width = `${pct}%`;
+      document.getElementById('stat-subtext').textContent = t.statSubtext(completed, applicable, total);
+
+      document.getElementById('stat-completed').textContent = completed;
+      document.getElementById('stat-in-progress').textContent = inProgress;
+      document.getElementById('stat-not-started').textContent = notStarted;
+      document.getElementById('stat-na').textContent = na;
+
+      // Vault document stats
+      const totalDocs = vaultDocs.length;
+      const totalBytes = vaultDocs.reduce((acc, d) => acc + (d.size || 0), 0);
+      const sizeStr = formatBytes(totalBytes);
+      document.getElementById('stat-docs-count').textContent = totalDocs;
+      document.getElementById('stat-docs-size').textContent = sizeStr;
+      document.getElementById('vault-header-badge').textContent = t.filesCountLabel(totalDocs, sizeStr);
+      document.getElementById('vault-footer-summary').textContent = t.filesCountLabel(totalDocs, sizeStr);
+
+      // Render Section Navigation Pills
+      const pillsContainer = document.getElementById('section-pills');
+      let pillsHtml = `
+        <button onclick="setActiveSection('all')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+          state.activeSection === 'all'
+            ? 'bg-chaNavy text-white border-chaNavy shadow-sm'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">
+          <span>${t.allSections}</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[11px] ${state.activeSection === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">${completed}/${applicable}</span>
+        </button>
+      `;
+
+      CHECKLIST_DATA.forEach(sec => {
+        const s = sectionStats[sec.id];
+        const isActive = state.activeSection === sec.id;
+        pillsHtml += `
+          <button onclick="setActiveSection('${sec.id}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+            isActive
+              ? 'bg-chaBlue text-white border-chaBlue shadow-sm'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+          }">
+            <span>${sec.shortTitle[lang]}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'}">${s.done}/${s.applicable}</span>
+          </button>
+        `;
+      });
+
+      pillsContainer.innerHTML = pillsHtml;
+    }
+
+    function getDocsLinkedToItem(itemId) {
+      return vaultDocs.filter(doc => Array.isArray(doc.linkedItemIds) && doc.linkedItemIds.includes(itemId));
+    }
+
+    function renderChecklist() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const query = state.searchQuery.trim().toLowerCase();
+      const container = document.getElementById('checklist-container');
+      const emptyState = document.getElementById('empty-state');
+
+      let html = '';
+      let visibleItemCount = 0;
+
+      CHECKLIST_DATA.forEach(sec => {
+        if (state.activeSection !== 'all' && state.activeSection !== sec.id) return;
+
+        // Filter items within section
+        const filteredItems = sec.items.filter(item => {
+          const itemState = getItemState(item.id);
+          const attachedDocs = getDocsLinkedToItem(item.id);
+
+          if (state.statusFilter !== 'all' && itemState.status !== state.statusFilter) {
+            return false;
+          }
+          if (state.onlyWithAttachments && attachedDocs.length === 0) {
+            return false;
+          }
+          if (query) {
+            const inMain = item.en.toLowerCase().includes(query) || item.th.toLowerCase().includes(query) || item.code.toLowerCase().includes(query);
+            const inRef = (itemState.ref || '').toLowerCase().includes(query);
+            const inSubs = item.subs.some(sub => sub.en.toLowerCase().includes(query) || sub.th.toLowerCase().includes(query));
+            const inDocs = attachedDocs.some(d => d.name.toLowerCase().includes(query) || (d.tag || '').toLowerCase().includes(query));
+            return inMain || inRef || inSubs || inDocs;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        visibleItemCount += filteredItems.length;
+
+        // Section progress
+        let secDone = 0;
+        let secApplicable = 0;
+        sec.items.forEach(it => {
+          const st = getItemState(it.id).status;
+          if (st === 'completed') { secDone++; secApplicable++; }
+          else if (st !== 'na') { secApplicable++; }
+        });
+        const secPct = secApplicable > 0 ? Math.round((secDone / secApplicable) * 100) : 0;
+        const isCollapsed = !!state.collapsedSections[sec.id];
+
+        html += `
+          <section class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <!-- Section Header -->
+            <button onclick="toggleSection('${sec.id}')" class="w-full flex items-center justify-between gap-4 px-5 py-4 bg-chaNavy text-white hover:bg-chaNavy/95 transition text-left cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-5 h-5 text-sky-300 shrink-0 transform transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+                <h3 class="text-sm sm:text-base font-bold truncate">${sec.title[lang]}</h3>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden sm:flex items-center gap-2">
+                  <div class="w-24 h-2 bg-white/15 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: ${secPct}%"></div>
+                  </div>
+                  <span class="text-xs font-semibold text-sky-100 w-9 text-right">${secPct}%</span>
+                </div>
+                <span class="text-xs font-semibold bg-white/15 px-2.5 py-1 rounded-full text-white">${secDone}/${secApplicable}</span>
+              </div>
+            </button>
+
+            <!-- Section Items -->
+            <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100'}">
+        `;
+
+        filteredItems.forEach(item => {
+          const itemState = getItemState(item.id);
+          const meta = getStatusMeta(itemState.status);
+          const attachedDocs = getDocsLinkedToItem(item.id);
+
+          const totalSubs = item.subs.length;
+          const checkedSubs = item.subs.filter(sub => !!state.subs[sub.id]).length;
+
+          html += `
+            <div
+              class="p-4 sm:p-5 hover:bg-slate-50/70 transition relative"
+              ondragover="handleRowDragOver(event, this)"
+              ondragleave="handleRowDragLeave(event, this)"
+              ondrop="handleRowDrop(event, this, '${item.id}')"
+            >
+              <div class="flex flex-col xl:flex-row xl:items-start gap-4">
+                <!-- Left: Code Badge + Description + Sub-items -->
+                <div class="flex-1 min-w-0 space-y-3">
+                  <div class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-chaBlue/10 text-chaBlue font-bold text-xs shrink-0 mt-0.5 border border-chaBlue/20">
+                      ${item.code}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">
+                          ${escapeHtml(item[lang])}
+                        </p>
+                        ${totalSubs > 0 ? `
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                            checkedSubs === totalSubs
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                          }">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                            ${checkedSubs}/${totalSubs}
+                          </span>
+                        ` : ''}
+                        ${attachedDocs.length > 0 ? `
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13"/></svg>
+                            ${attachedDocs.length}
+                          </span>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Sub-items Checkboxes -->
+                  ${totalSubs > 0 ? `
+                    <div class="ml-3 sm:ml-10 pl-3 border-l-2 border-slate-200/80 space-y-2">
+                      ${item.subs.map(sub => {
+                        const isChecked = !!state.subs[sub.id];
+                        return `
+                          <label class="flex items-start gap-2.5 cursor-pointer group">
+                            <input
+                              type="checkbox"
+                              ${isChecked ? 'checked' : ''}
+                              onchange="toggleSubItem('${sub.id}')"
+                              class="mt-1 w-4 h-4 rounded border-slate-300 text-chaBlue focus:ring-chaBlue/30 cursor-pointer shrink-0"
+                            />
+                            <span class="text-xs sm:text-sm leading-relaxed transition ${
+                              isChecked ? 'text-slate-400 line-through' : 'text-slate-600 group-hover:text-slate-900'
+                            }">
+                              ${escapeHtml(sub[lang])}
+                            </span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Right: Reference/Location + Local Attachments + Status Controls -->
+                <div class="xl:w-[440px] shrink-0 space-y-2.5 xl:pt-0.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-7">
+                      <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">${t.refLabel}</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(itemState.ref)}"
+                        oninput="updateItemRef('${item.id}', this.value)"
+                        placeholder="${t.refPlaceholder}"
+                        class="w-full px-3 py-1.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-chaBlue/30 focus:border-chaBlue transition"
+                      />
+                    </div>
+                    <div class="sm:col-span-5">
+                      <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">${t.statusLabel}</label>
+                      <select
+                        onchange="updateItemStatus('${item.id}', this.value)"
+                        class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-medium border rounded-lg focus:outline-none focus:ring-2 focus:ring-chaBlue/30 cursor-pointer transition ${meta.select}"
+                      >
+                        <option value="not_started" ${itemState.status === 'not_started' ? 'selected' : ''}>${t.notStarted}</option>
+                        <option value="in_progress" ${itemState.status === 'in_progress' ? 'selected' : ''}>${t.inProgress}</option>
+                        <option value="completed" ${itemState.status === 'completed' ? 'selected' : ''}>${t.completed}</option>
+                        <option value="na" ${itemState.status === 'na' ? 'selected' : ''}>${t.na}</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Local Reference Document Attachment Bar -->
+                  <div class="bg-slate-50/90 border border-slate-200/80 rounded-lg p-2 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="triggerItemFilePicker('${item.id}')" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-teal-700 border border-teal-200 rounded-md transition cursor-pointer">
+                          <span>${t.attachFileBtn}</span>
+                        </button>
+                        <button onclick="openLinkDocsForItemModal('${item.id}')" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-white hover:bg-blue-50 text-chaBlue border border-slate-200 rounded-md transition cursor-pointer">
+                          <span>${t.linkExistingBtn}</span>
+                        </button>
+                      </div>
+                      <span class="text-[10px] text-slate-400 hidden sm:inline">${t.dropHintRow}</span>
+                    </div>
+
+                    <!-- Attached File Chips -->
+                    ${attachedDocs.length > 0 ? `
+                      <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        ${attachedDocs.map(doc => {
+                          const badge = getFileBadgeMeta(doc);
+                          return `
+                            <div class="inline-flex items-center gap-1.5 max-w-full bg-white border border-slate-200 rounded-md pl-1.5 pr-1 py-0.5 shadow-2xs group">
+                              <span class="px-1 py-0.2 text-[9px] font-bold rounded border ${badge.badgeClass} shrink-0">${badge.ext}</span>
+                              <button onclick="openPreviewModal('${doc.id}')" class="text-xs font-medium text-slate-700 hover:text-chaBlue truncate max-w-[165px] cursor-pointer text-left" title="${escapeHtml(doc.name)} (${formatBytes(doc.size)})">
+                                ${escapeHtml(doc.name)}
+                              </button>
+                              <span class="text-[10px] text-slate-400 shrink-0">${formatBytes(doc.size)}</span>
+                              <button onclick="downloadDocById('${doc.id}')" class="p-0.5 text-slate-400 hover:text-teal-600 rounded cursor-pointer" title="Download">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                              </button>
+                              <button onclick="toggleDocItemLink('${doc.id}', '${item.id}')" class="p-0.5 text-slate-400 hover:text-rose-600 rounded cursor-pointer" title="Unlink from item">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                              </button>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (visibleItemCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. PER-ITEM FILE PICKER & DRAG-AND-DROP HANDLERS
+    // =========================================================================
+    let pendingTargetItemId = null;
+
+    function triggerItemFilePicker(itemId) {
+      pendingTargetItemId = itemId;
+      const input = document.getElementById('item-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleItemFileSelected(event) {
+      const files = event.target.files;
+      if (files && files.length > 0 && pendingTargetItemId) {
+        await storeFilesInVault(files, pendingTargetItemId);
+      }
+      pendingTargetItemId = null;
+      event.target.value = '';
+    }
+
+    function handleRowDragOver(event, rowEl) {
+      event.preventDefault();
+      event.stopPropagation();
+      rowEl.classList.add('drop-zone-active');
+    }
+
+    function handleRowDragLeave(event, rowEl) {
+      event.preventDefault();
+      event.stopPropagation();
+      rowEl.classList.remove('drop-zone-active');
+    }
+
+    async function handleRowDrop(event, rowEl, itemId) {
+      event.preventDefault();
+      event.stopPropagation();
+      rowEl.classList.remove('drop-zone-active');
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length > 0) {
+        await storeFilesInVault(files, itemId);
+      }
+    }
+
+    // =========================================================================
+    // 8. CENTRAL VAULT MODAL LOGIC
+    // =========================================================================
+    function openVaultModal() {
+      const t = UI_TEXT[state.lang];
+      const filterSelect = document.getElementById('vault-filter-select');
+      let opts = `
+        <option value="all">${t.vaultFilterAll}</option>
+        <option value="unlinked">${t.vaultFilterUnlinked}</option>
+      `;
+      CHECKLIST_DATA.forEach(sec => {
+        opts += `<option value="${sec.id}">${escapeHtml(sec.title[state.lang])}</option>`;
+      });
+      filterSelect.innerHTML = opts;
+
+      document.getElementById('vault-modal').classList.remove('hidden');
+      renderVaultList();
+    }
+
+    function closeVaultModal() {
+      document.getElementById('vault-modal').classList.add('hidden');
+    }
+
+    async function handleVaultBulkUpload(event) {
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        await storeFilesInVault(files, null);
+      }
+      event.target.value = '';
+    }
+
+    function setupVaultDropzone() {
+      const dz = document.getElementById('vault-dropzone');
+      if (!dz) return;
+      dz.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dz.classList.add('drop-zone-active');
+      });
+      dz.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dz.classList.remove('drop-zone-active');
+      });
+      dz.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        dz.classList.remove('drop-zone-active');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          await storeFilesInVault(e.dataTransfer.files, null);
+        }
+      });
+    }
+
+    function renderVaultList() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const listEl = document.getElementById('vault-list-container');
+      const query = (document.getElementById('vault-search-input').value || '').trim().toLowerCase();
+      const filterVal = document.getElementById('vault-filter-select').value;
+
+      const filtered = vaultDocs.filter(doc => {
+        const links = doc.linkedItemIds || [];
+        if (filterVal === 'unlinked' && links.length > 0) return false;
+        if (filterVal !== 'all' && filterVal !== 'unlinked') {
+          const inSec = links.some(id => ITEM_LOOKUP[id] && ITEM_LOOKUP[id].sectionId === filterVal);
+          if (!inSec) return false;
+        }
+        if (query) {
+          const matchName = doc.name.toLowerCase().includes(query);
+          const matchTag = (doc.tag || '').toLowerCase().includes(query);
+          return matchName || matchTag;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4 text-slate-400">
+            <svg class="w-12 h-12 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            <p class="text-sm font-medium text-slate-500">${t.vaultEmpty}</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(doc => {
+        const badge = getFileBadgeMeta(doc);
+        const dateStr = doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        const links = doc.linkedItemIds || [];
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 hover:border-slate-300 transition bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="px-2 py-1 text-xs font-bold rounded-lg border ${badge.badgeClass} shrink-0 mt-0.5">${badge.ext}</span>
+                <div class="min-w-0">
+                  <button onclick="openPreviewModal('${doc.id}')" class="text-sm font-bold text-slate-800 hover:text-chaBlue truncate block max-w-full text-left cursor-pointer">
+                    ${escapeHtml(doc.name)}
+                  </button>
+                  <p class="text-xs text-slate-500 mt-0.5">${formatBytes(doc.size)} • ${dateStr}</p>
+                </div>
+              </div>
+
+              <!-- Document Actions -->
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button onclick="openPreviewModal('${doc.id}')" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-blue-50 text-chaBlue border border-slate-200 rounded-lg transition cursor-pointer">
+                  Preview
+                </button>
+                <button onclick="openAssignItemsForDocModal('${doc.id}')" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-teal-50 text-teal-700 border border-teal-200 rounded-lg transition cursor-pointer">
+                  ${t.vaultAssignItems} (${links.length})
+                </button>
+                <button onclick="downloadDocById('${doc.id}')" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition cursor-pointer">
+                  Download
+                </button>
+                <button onclick="deleteDocFromVault('${doc.id}')" class="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 rounded-lg transition cursor-pointer">
+                  ${t.vaultDeleteDoc}
+                </button>
+              </div>
+            </div>
+
+            <!-- Tag Input & Linked Checklist Badges -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+              <input
+                type="text"
+                value="${escapeHtml(doc.tag || '')}"
+                oninput="updateDocTag('${doc.id}', this.value)"
+                placeholder="${t.vaultTagPlaceholder}"
+                class="sm:w-64 px-2.5 py-1 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+              />
+              <div class="flex flex-wrap gap-1.5 flex-1">
+                ${links.map(itemId => {
+                  const info = ITEM_LOOKUP[itemId];
+                  if (!info) return '';
+                  return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-chaBlue/10 text-chaBlue border border-chaBlue/20">
+                      <span>${escapeHtml(info.sectionTitle[lang].split('.')[0])} • ${info.code}</span>
+                      <button onclick="toggleDocItemLink('${doc.id}', '${itemId}')" class="hover:text-rose-600 cursor-pointer ml-0.5">×</button>
+                    </span>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. LINK EXISTING / ASSIGN ITEMS MODAL LOGIC
+    // =========================================================================
+    let linkModalContext = { mode: null, targetId: null }; // mode: 'item_to_docs' | 'doc_to_items'
+
+    function openLinkDocsForItemModal(itemId) {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const info = ITEM_LOOKUP[itemId];
+      linkModalContext = { mode: 'item_to_docs', targetId: itemId };
+
+      document.getElementById('ui-link-modal-title').textContent = t.linkModalTitleSelectDocs;
+      document.getElementById('ui-link-modal-subtitle').textContent = info ? `${info.code}. ${info[lang]}` : '';
+      document.getElementById('ui-link-modal-done').textContent = t.linkModalDone;
+      document.getElementById('link-modal-search').value = '';
+      document.getElementById('link-modal').classList.remove('hidden');
+      renderLinkModalBody();
+    }
+
+    function openAssignItemsForDocModal(docId) {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const doc = vaultDocs.find(d => d.id === docId);
+      linkModalContext = { mode: 'doc_to_items', targetId: docId };
+
+      document.getElementById('ui-link-modal-title').textContent = t.linkModalTitleSelectItems;
+      document.getElementById('ui-link-modal-subtitle').textContent = doc ? doc.name : '';
+      document.getElementById('ui-link-modal-done').textContent = t.linkModalDone;
+      document.getElementById('link-modal-search').value = '';
+      document.getElementById('link-modal').classList.remove('hidden');
+      renderLinkModalBody();
+    }
+
+    function closeLinkModal() {
+      document.getElementById('link-modal').classList.add('hidden');
+      linkModalContext = { mode: null, targetId: null };
+    }
+
+    function renderLinkModalBody() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const bodyEl = document.getElementById('link-modal-body');
+      const query = (document.getElementById('link-modal-search').value || '').trim().toLowerCase();
+
+      if (linkModalContext.mode === 'item_to_docs') {
+        const itemId = linkModalContext.targetId;
+        if (vaultDocs.length === 0) {
+          bodyEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">${t.linkModalNoDocs}</p>`;
+          return;
+        }
+        const docs = vaultDocs.filter(d => !query || d.name.toLowerCase().includes(query) || (d.tag || '').toLowerCase().includes(query));
+        bodyEl.innerHTML = docs.map(doc => {
+          const isLinked = (doc.linkedItemIds || []).includes(itemId);
+          const badge = getFileBadgeMeta(doc);
+          return `
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border ${isLinked ? 'border-teal-300 bg-teal-50/50' : 'border-slate-200 hover:bg-slate-50'} cursor-pointer transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <input type="checkbox" ${isLinked ? 'checked' : ''} onchange="toggleDocItemLink('${doc.id}', '${itemId}')" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500/30 cursor-pointer shrink-0" />
+                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded border ${badge.badgeClass} shrink-0">${badge.ext}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(doc.name)}</p>
+                  <p class="text-xs text-slate-500">${formatBytes(doc.size)} ${doc.tag ? '• ' + escapeHtml(doc.tag) : ''}</p>
+                </div>
+              </div>
+            </label>
+          `;
+        }).join('');
+      } else if (linkModalContext.mode === 'doc_to_items') {
+        const docId = linkModalContext.targetId;
+        const doc = vaultDocs.find(d => d.id === docId);
+        if (!doc) return;
+        const linkedSet = new Set(doc.linkedItemIds || []);
+
+        let html = '';
+        CHECKLIST_DATA.forEach(sec => {
+          const matchingItems = sec.items.filter(it => !query || it.en.toLowerCase().includes(query) || it.th.toLowerCase().includes(query) || it.code.toLowerCase().includes(query));
+          if (matchingItems.length === 0) return;
+
+          html += `<div class="pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-chaNavy">${escapeHtml(sec.title[lang])}</div>`;
+          matchingItems.forEach(it => {
+            const checked = linkedSet.has(it.id);
+            html += `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border ${checked ? 'border-chaBlue/40 bg-blue-50/40' : 'border-slate-200 hover:bg-slate-50'} cursor-pointer transition">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDocItemLink('${docId}', '${it.id}')" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-chaBlue focus:ring-chaBlue/30 cursor-pointer shrink-0" />
+                <span class="text-xs sm:text-sm text-slate-700 leading-snug"><strong>${it.code}.</strong> ${escapeHtml(it[lang])}</span>
+              </label>
+            `;
+          });
+        });
+        bodyEl.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // 10. IN-APP DOCUMENT PREVIEW MODAL LOGIC
+    // =========================================================================
+    let currentPreviewDocId = null;
+    let currentPreviewObjectUrl = null;
+
+    function openPreviewModal(docId) {
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc || !doc.blob) return;
+
+      if (currentPreviewObjectUrl) {
+        URL.revokeObjectURL(currentPreviewObjectUrl);
+        currentPreviewObjectUrl = null;
+      }
+
+      currentPreviewDocId = docId;
+      const t = UI_TEXT[state.lang];
+      const badge = getFileBadgeMeta(doc);
+
+      document.getElementById('preview-type-badge').textContent = badge.ext;
+      document.getElementById('preview-filename').textContent = doc.name;
+      document.getElementById('preview-meta').textContent = `${formatBytes(doc.size)} • ${doc.type || 'Unknown type'}`;
+
+      const bodyEl = document.getElementById('preview-body');
+      const nameLower = doc.name.toLowerCase();
+      const typeLower = (doc.type || '').toLowerCase();
+
+      if (typeLower.includes('pdf') || nameLower.endsWith('.pdf')) {
+        currentPreviewObjectUrl = URL.createObjectURL(doc.blob);
+        bodyEl.innerHTML = `<iframe src="${currentPreviewObjectUrl}" class="w-full h-full rounded-lg border border-slate-300 bg-white"></iframe>`;
+      } else if (typeLower.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg)$/.test(nameLower)) {
+        currentPreviewObjectUrl = URL.createObjectURL(doc.blob);
+        bodyEl.innerHTML = `<img src="${currentPreviewObjectUrl}" alt="${escapeHtml(doc.name)}" class="max-w-full max-h-full object-contain rounded-lg shadow-md" />`;
+      } else if (typeLower.startsWith('text/') || /\.(txt|csv|md|json|xml|log)$/.test(nameLower)) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          bodyEl.innerHTML = `<pre class="w-full h-full overflow-auto bg-white p-5 rounded-lg border border-slate-200 text-xs sm:text-sm font-mono text-slate-800 whitespace-pre-wrap">${escapeHtml(e.target.result)}</pre>`;
+        };
+        reader.readAsText(doc.blob);
+      } else {
+        bodyEl.innerHTML = `
+          <div class="text-center max-w-md p-8 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-chaNavy flex items-center justify-center font-bold text-lg border border-slate-200">
+              ${badge.ext}
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-slate-800 break-all">${escapeHtml(doc.name)}</h4>
+              <p class="text-xs text-slate-500 mt-1">${formatBytes(doc.size)}</p>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">${t.previewOfficeFallback}</p>
+            <button onclick="downloadPreviewedDoc()" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-teal-600 hover:bg-teal-500 text-white rounded-xl shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              <span>${t.previewDownload}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function downloadPreviewedDoc() {
+      if (currentPreviewDocId) {
+        downloadDocById(currentPreviewDocId);
+      }
+    }
+
+    function closePreviewModal() {
+      document.getElementById('preview-modal').classList.add('hidden');
+      document.getElementById('preview-body').innerHTML = '';
+      if (currentPreviewObjectUrl) {
+        URL.revokeObjectURL(currentPreviewObjectUrl);
+        currentPreviewObjectUrl = null;
+      }
+      currentPreviewDocId = null;
+    }
+
+    // =========================================================================
+    // 11. USER INTERACTION HANDLERS
+    // =========================================================================
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      saveState();
+      renderAll();
+    }
+
+    function toggleIntro() {
+      state.introOpen = !state.introOpen;
+      saveState();
+      renderAll();
+    }
+
+    function setActiveSection(secId) {
+      state.activeSection = secId;
+      renderStatsAndPills();
+      renderChecklist();
+    }
+
+    function toggleAttachmentsFilter() {
+      state.onlyWithAttachments = !state.onlyWithAttachments;
+      renderAll();
+    }
+
+    function handleFilterChange() {
+      const searchEl = document.getElementById('search-input');
+      const statusEl = document.getElementById('status-filter');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      state.searchQuery = searchEl.value;
+      state.statusFilter = statusEl.value;
+
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      renderChecklist();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleFilterChange();
+    }
+
+    function toggleSection(secId) {
+      state.collapsedSections[secId] = !state.collapsedSections[secId];
+      updateExpandCollapseBtnLabel();
+      renderChecklist();
+    }
+
+    function areAllCollapsed() {
+      return CHECKLIST_DATA.every(sec => !!state.collapsedSections[sec.id]);
+    }
+
+    function updateExpandCollapseBtnLabel() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('ui-btn-expand-collapse').textContent = areAllCollapsed() ? t.expandAll : t.collapseAll;
+    }
+
+    function toggleAllSections() {
+      const collapse = !areAllCollapsed();
+      CHECKLIST_DATA.forEach(sec => {
+        state.collapsedSections[sec.id] = collapse;
+      });
+      updateExpandCollapseBtnLabel();
+      renderChecklist();
+    }
+
+    function updateItemStatus(itemId, newStatus) {
+      if (!state.items[itemId]) state.items[itemId] = { status: 'not_started', ref: '' };
+      state.items[itemId].status = newStatus;
+      saveState();
+      renderStatsAndPills();
+      renderChecklist();
+    }
+
+    function updateItemRef(itemId, newRef) {
+      if (!state.items[itemId]) state.items[itemId] = { status: 'not_started', ref: '' };
+      state.items[itemId].ref = newRef;
+      saveState();
+    }
+
+    function toggleSubItem(subId) {
+      state.subs[subId] = !state.subs[subId];
+      saveState();
+      renderChecklist();
+    }
+
+    // =========================================================================
+    // 12. RESET MODAL
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    async function confirmReset() {
+      state.items = {};
+      state.subs = {};
+      saveState();
+      await clearAllVaultDocs();
+      closeResetModal();
+      renderAll();
+      showToast(UI_TEXT[state.lang].toastReset);
+    }
+
+    // =========================================================================
+    // 13. EXPORT CSV (UTF-8 BOM), JSON / FULL ARCHIVE BACKUP, & PRINT VIEW
+    // =========================================================================
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportCSV() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const rows = [
+        [
+          lang === 'th' ? 'หมวดหมู่' : 'Section',
+          lang === 'th' ? 'รหัส' : 'Code',
+          lang === 'th' ? 'องค์ประกอบของแผนงาน' : 'Program Component',
+          t.subItemsLabel,
+          lang === 'th' ? 'เอกสารอ้างอิง / สถานที่จัดเก็บ' : 'Reference / Location',
+          lang === 'th' ? 'ไฟล์แนบในคลัง' : 'Attached Vault Files',
+          t.statusLabel
+        ]
+      ];
+
+      CHECKLIST_DATA.forEach(sec => {
+        sec.items.forEach(item => {
+          const st = getItemState(item.id);
+          const meta = getStatusMeta(st.status);
+          const attached = getDocsLinkedToItem(item.id).map(d => d.name).join('; ');
+          const subSummary = item.subs.length > 0
+            ? item.subs.map(s => `[${state.subs[s.id] ? 'X' : ' '}] ${s[lang]}`).join(' | ')
+            : '';
+
+          rows.push([
+            sec.title[lang],
+            item.code,
+            item[lang],
+            subSummary,
+            st.ref || '',
+            attached,
+            meta.label
+          ]);
+        });
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `CHA_EMP_Checklist_${lang.toUpperCase()}_${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t.toastCsv);
+    }
+
+    function blobToDataURL(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function dataURLToBlob(dataUrl) {
+      const res = await fetch(dataUrl);
+      return await res.blob();
+    }
+
+    async function exportJSON(includeFiles = false) {
+      const payload = {
+        app: 'CHA_EMP_Checklist',
+        version: '2019-03-14',
+        exportedAt: new Date().toISOString(),
+        includesVaultFiles: includeFiles,
+        lang: state.lang,
+        items: state.items,
+        subs: state.subs
+      };
+
+      if (includeFiles) {
+        const serializedDocs = [];
+        for (const doc of vaultDocs) {
+          const dataUrl = doc.blob ? await blobToDataURL(doc.blob) : null;
+          serializedDocs.push({
+            id: doc.id,
+            name: doc.name,
+            type: doc.type,
+            size: doc.size,
+            uploadedAt: doc.uploadedAt,
+            tag: doc.tag || '',
+            linkedItemIds: doc.linkedItemIds || [],
+            dataUrl
+          });
+        }
+        payload.vaultDocs = serializedDocs;
+      }
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = includeFiles
+        ? `CHA_EMP_FullArchive_${dateStr}.json`
+        : `CHA_EMP_Checklist_State_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(includeFiles ? UI_TEXT[state.lang].toastFullBackupExport : UI_TEXT[state.lang].toastJsonExport);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || !parsed.items) {
+            throw new Error('Invalid format');
+          }
+          state.items = parsed.items || {};
+          state.subs = parsed.subs || {};
+          if (parsed.lang === 'en' || parsed.lang === 'th') {
+            state.lang = parsed.lang;
+          }
+          saveState();
+
+          if (Array.isArray(parsed.vaultDocs) && parsed.vaultDocs.length > 0) {
+            for (const sDoc of parsed.vaultDocs) {
+              if (!sDoc.dataUrl) continue;
+              const blob = await dataURLToBlob(sDoc.dataUrl);
+              await saveVaultDocRecord({
+                id: sDoc.id || generateDocId(),
+                name: sDoc.name,
+                type: sDoc.type || blob.type,
+                size: sDoc.size || blob.size,
+                uploadedAt: sDoc.uploadedAt || Date.now(),
+                tag: sDoc.tag || '',
+                linkedItemIds: sDoc.linkedItemIds || [],
+                blob
+              });
+            }
+            await loadAllVaultDocs();
+          }
+
+          renderAll();
+          showToast(UI_TEXT[state.lang].toastJsonImportOk);
+        } catch (err) {
+          console.error(err);
+          showToast(UI_TEXT[state.lang].toastJsonImportErr, 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function prepareAndPrint() {
+      const lang = state.lang;
+      const t = UI_TEXT[lang];
+      const printView = document.getElementById('print-view');
+
+      let html = `
+        <div style="margin-bottom: 14px; border-bottom: 2px solid #0B2E59; padding-bottom: 8px;">
+          <h1 style="font-size: 16pt; font-weight: 700; color: #0B2E59; margin: 0 0 4px 0;">${escapeHtml(t.appTitle)}</h1>
+          <p style="font-size: 9.5pt; color: #334155; margin: 0 0 6px 0;">${escapeHtml(t.orgSubtitle)}</p>
+          <p style="font-size: 8.5pt; color: #475569; margin: 0; line-height: 1.45;">${escapeHtml(t.introText)}</p>
+        </div>
+      `;
+
+      CHECKLIST_DATA.forEach(sec => {
+        html += `
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th colspan="3" class="print-section-header">${escapeHtml(sec.title[lang])}</th>
+              </tr>
+              <tr>
+                <th style="width: 56%;">${escapeHtml(t.printColComponent)}</th>
+                <th style="width: 28%;">${escapeHtml(t.printColRef)}</th>
+                <th style="width: 16%;">${escapeHtml(t.printColStatus)}</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        sec.items.forEach(item => {
+          const st = getItemState(item.id);
+          const meta = getStatusMeta(st.status);
+          const attached = getDocsLinkedToItem(item.id);
+
+          let subsHtml = '';
+          if (item.subs.length > 0) {
+            subsHtml = '<ul style="margin: 4px 0 0 16px; padding: 0; list-style: none;">' +
+              item.subs.map(s => {
+                const mark = state.subs[s.id] ? '☑' : '☐';
+                return `<li style="margin-bottom: 2px; font-size: 8.5pt;">${mark} ${escapeHtml(s[lang])}</li>`;
+              }).join('') +
+              '</ul>';
+          }
+
+          let refCellHtml = escapeHtml(st.ref || '');
+          if (attached.length > 0) {
+            const filesList = attached.map(d => `• ${escapeHtml(d.name)} (${formatBytes(d.size)})`).join('<br/>');
+            refCellHtml += `${refCellHtml ? '<br/><br/>' : ''}<strong>${escapeHtml(t.printAttachedPrefix)}</strong><br/><span style="font-size: 8.5pt;">${filesList}</span>`;
+          }
+
+          html += `
+            <tr>
+              <td>
+                <strong>${item.code}.</strong> ${escapeHtml(item[lang])}
+                ${subsHtml}
+              </td>
+              <td>${refCellHtml}</td>
+              <td>${escapeHtml(meta.label)}</td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table>`;
+      });
+
+      html += `
+        <div style="margin-top: 12px; font-size: 8.5pt; color: #334155; border-top: 1px solid #CBD5E1; padding-top: 8px;">
+          <p style="margin: 0 0 4px 0;">${escapeHtml(t.footerNote)}</p>
+          <p style="margin: 0; font-weight: 600;">${escapeHtml(t.versionText)}</p>
+        </div>
+      `;
+
+      printView.innerHTML = html;
+      window.print();
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      loadState();
+      await initVaultDB();
+      await loadAllVaultDocs();
+      setupVaultDropzone();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
